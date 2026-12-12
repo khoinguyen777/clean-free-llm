@@ -11,6 +11,15 @@ async function main() {
   const signupRank = { no: 3, registration: 2, phone_verification: 1 };
   const categoryRank = { permanent: 3, renewable: 2, trial_credit: 1 };
 
+  // Regex to catch hidden paywalls, top-up requirements, or anonymous-only traps
+  const paidTrapRegex = /(top-up|needs \$|pay-as-you-go with a key|credit card|paid tier only)/i;
+
+  // Normalize base URL so gateway can safely append /chat/completions
+  const normalizeBaseUrl = (rawUrl) => {
+    if (!rawUrl || typeof rawUrl !== 'string') return null;
+    return rawUrl.trim().replace(/\/+$/, '').replace(/\/infer$/, '');
+  };
+
   // 1. Filter valid free cloud providers
   const validProviders = rawProviders.filter(p => {
     if (!p) return false;
@@ -21,15 +30,30 @@ async function main() {
     const needsPhone = p.signup_requirement === 'phone_verification' && p.slug !== 'nvidia-nim';
     const isFree = p.free_tier === 'truly_free' || ['permanent', 'renewable'].includes(p.category);
 
-    return !isLocal && isOpenAICompat && !needsCard && !needsPhone && isFree;
+    // Exclude providers where creating an API key triggers pay-as-you-go billing
+    const providerMeta = `${p.rate_limit || ''} ${p.daily_limit || ''}`;
+    const isKeyPaidTrap = p.slug === 'ovh-ai' || /pay-as-you-go/i.test(providerMeta);
+
+    return !isLocal && isOpenAICompat && !needsCard && !needsPhone && isFree && !isKeyPaidTrap;
   });
 
   // 2. Extract and sort clean chat/vision models
   const cleanedModels = validProviders
-    .flatMap(p =>
-      (Array.isArray(p.models) ? p.models : [])
-        .filter(m => m && m.id !== null && m.kind === 'chat')
+    .flatMap(p => {
+      const cleanUrl = normalizeBaseUrl(p.openai_base_url || p.base_url);
+      if (!cleanUrl) return [];
+
+      return (Array.isArray(p.models) ? p.models : [])
+        .filter(m => {
+          if (!m || m.id === null || m.kind !== 'chat') return false;
+          // Exclude models explicitly marked as non-free or requiring top-up
+          if (m.free === false || m.free_tier === false) return false;
+          const modelText = `${m.name || ''} ${m.id || ''} ${m.notes || ''}`;
+          if (paidTrapRegex.test(modelText)) return false;
+          return true;
+        })
         .map(m => ({
+          worker_uid: `${p.slug}::${m.id}`,
           key: m.key || `${p.slug}/${m.id}`,
           model_id: m.id,
           model_name: m.name || m.id,
@@ -37,15 +61,14 @@ async function main() {
           vision: Boolean(m.vision),
           provider: p.name,
           provider_slug: p.slug,
-          base_url: p.openai_base_url || p.base_url || null,
+          base_url: cleanUrl,
           verified: Boolean(p.verified),
           signup: p.signup_requirement || 'unknown',
           category: p.category || 'unknown',
           rate_limit: p.rate_limit ?? null,
           daily_limit: p.daily_limit ?? null
-        }))
-    )
-    .filter(m => m.base_url !== null)
+        }));
+    })
     .sort((a, b) => {
       if (a.verified !== b.verified) return Number(b.verified) - Number(a.verified);
       const sDiff = (signupRank[b.signup] || 0) - (signupRank[a.signup] || 0);
@@ -55,19 +78,20 @@ async function main() {
       return (b.context_tokens || -1) - (a.context_tokens || -1);
     });
 
-  // 3. Extract unique active providers list for dynamic /v1/models discovery
+  // 3. Keep only providers that still have at least 1 valid free model
+  const activeSlugs = new Set(cleanedModels.map(m => m.provider_slug));
   const providerSummary = validProviders
+    .filter(p => activeSlugs.has(p.slug))
     .map(p => ({
       slug: p.slug,
       name: p.name,
-      base_url: p.openai_base_url || p.base_url || null,
+      base_url: normalizeBaseUrl(p.openai_base_url || p.base_url),
       verified: Boolean(p.verified),
       signup: p.signup_requirement || 'unknown',
       category: p.category || 'unknown',
       rate_limit: p.rate_limit ?? null,
       daily_limit: p.daily_limit ?? null
-    }))
-    .filter(p => p.base_url !== null);
+    }));
 
   const output = {
     synced_at: new Date().toISOString(),
