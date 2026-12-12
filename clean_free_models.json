@@ -1,8 +1,8 @@
 {
-  "synced_at": "2026-12-11T22:58:48.773Z",
-  "source_updated_at": "2026-12-11T03:41:06+01:00",
+  "synced_at": "2026-12-12T13:57:03.787Z",
+  "source_updated_at": "2026-12-11T23:45:35+01:00",
   "total_providers": 41,
-  "total_models": 215,
+  "total_models": 213,
   "providers": [
     {
       "slug": "aethercomputee",
@@ -43,16 +43,6 @@
       "category": "renewable",
       "rate_limit": "5 RPM per account on most *-free routes",
       "daily_limit": "100 requests/day and 1M tokens/day per account (500 RPD on some, e.g. glm-4.7-flash-free, coding-minimax-m3-free)"
-    },
-    {
-      "slug": "aion-labs",
-      "name": "Aion Labs",
-      "base_url": "https://api.aionlabs.ai/v1",
-      "verified": true,
-      "signup": "no",
-      "category": "permanent",
-      "rate_limit": "Not published (daily credit allowance)",
-      "daily_limit": "Daily free credit allowance (amount not published by Aion Labs)"
     },
     {
       "slug": "bazaarlink",
@@ -153,6 +143,16 @@
       "category": "renewable",
       "rate_limit": "100 managed requests per day",
       "daily_limit": "$0.50 of managed model usage per day; 5,000 requests per month"
+    },
+    {
+      "slug": "inola",
+      "name": "Inola",
+      "base_url": "https://api.inola.ai/v1/infer",
+      "verified": true,
+      "signup": "no",
+      "category": "renewable",
+      "rate_limit": "Not specified",
+      "daily_limit": "Not specified"
     },
     {
       "slug": "inpherio",
@@ -612,21 +612,6 @@
       "daily_limit": "Free usage paid from Quest Pollen earned in the dashboard"
     },
     {
-      "key": "aion-3.5-mini",
-      "model_id": "aion-labs/aion-3.5-mini",
-      "model_name": "Aion 3.5 Mini",
-      "context_tokens": 262000,
-      "vision": false,
-      "provider": "Aion Labs",
-      "provider_slug": "aion-labs",
-      "base_url": "https://api.aionlabs.ai/v1",
-      "verified": true,
-      "signup": "no",
-      "category": "permanent",
-      "rate_limit": "Not published (daily credit allowance)",
-      "daily_limit": "Daily free credit allowance (amount not published by Aion Labs)"
-    },
-    {
       "key": "apertus-v1.5-8b",
       "model_id": "@cf/swiss-ai/apertus-v1.5-8b",
       "model_name": "Apertus v1.5 8B",
@@ -850,36 +835,6 @@
       "category": "permanent",
       "rate_limit": "API key required (anonymous access removed); no card",
       "daily_limit": "Free usage paid from Quest Pollen earned in the dashboard"
-    },
-    {
-      "key": "aion-2.0",
-      "model_id": "aion-labs/aion-2.0",
-      "model_name": "Aion 2.0",
-      "context_tokens": 131000,
-      "vision": false,
-      "provider": "Aion Labs",
-      "provider_slug": "aion-labs",
-      "base_url": "https://api.aionlabs.ai/v1",
-      "verified": true,
-      "signup": "no",
-      "category": "permanent",
-      "rate_limit": "Not published (daily credit allowance)",
-      "daily_limit": "Daily free credit allowance (amount not published by Aion Labs)"
-    },
-    {
-      "key": "aion-3.0-mini",
-      "model_id": "aion-labs/aion-3.0-mini",
-      "model_name": "Aion 3.0 Mini",
-      "context_tokens": 131000,
-      "vision": false,
-      "provider": "Aion Labs",
-      "provider_slug": "aion-labs",
-      "base_url": "https://api.aionlabs.ai/v1",
-      "verified": true,
-      "signup": "no",
-      "category": "permanent",
-      "rate_limit": "Not published (daily credit allowance)",
-      "daily_limit": "Daily free credit allowance (amount not published by Aion Labs)"
     },
     {
       "key": "granite-4.0-h-micro",
@@ -1885,6 +1840,21 @@
       "category": "renewable",
       "rate_limit": "100 managed requests per day",
       "daily_limit": "$0.50 of managed model usage per day; 5,000 requests per month"
+    },
+    {
+      "key": "inola-decider-mini",
+      "model_id": "decider-mini",
+      "model_name": "Inola Decider Mini",
+      "context_tokens": null,
+      "vision": false,
+      "provider": "Inola",
+      "provider_slug": "inola",
+      "base_url": "https://api.inola.ai/v1/infer",
+      "verified": true,
+      "signup": "no",
+      "category": "renewable",
+      "rate_limit": "Not specified",
+      "daily_limit": "Not specified"
     },
     {
       "key": "gpt-oss-120b",
