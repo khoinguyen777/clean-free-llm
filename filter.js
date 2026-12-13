@@ -66,16 +66,18 @@ function parseRateLimitText(rateText, dailyText) {
 
   // RPM
   let rpm = 15;
+  let rph = null;
   const rpmMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:rpm|requests\/min|requests per min)/);
   const rpsMatch = combined.match(/(\d+)\s*(?:requests\/sec|rps)/);
-  const rphMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:requests\/hour|calls\/hour|\/hour)/);
+  const rphMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:requests?|calls?)\s*(?:\/|per)\s*hour/);
 
   if (rpmMatch) {
     rpm = parseInt(rpmMatch[1].replace(/,/g, ''), 10);
   } else if (rpsMatch) {
     rpm = parseInt(rpsMatch[1], 10) * 60;
   } else if (rphMatch) {
-    rpm = Math.max(1, Math.floor(parseInt(rphMatch[1].replace(/,/g, ''), 10) / 60));
+    rph = parseInt(rphMatch[1].replace(/,/g, ''), 10);
+    rpm = Math.max(1, Math.floor(rph / 60));
   } else {
     isEstimated = true;
   }
@@ -94,11 +96,28 @@ function parseRateLimitText(rateText, dailyText) {
     tpm = parseInt(tpmRawMatch[1].replace(/,/g, ''), 10);
   }
 
-  // RPD
+  // RPD (Fix: bắt thêm managed requests, /month, và tính theo rph nếu có)
   let rpd = 500;
-  const rpdMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:rpd|requests\/day|requests per day|calls\/day|free calls\/day)/);
-  if (rpdMatch) {
+  const rpdMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:rpd|(?:managed\s+|free\s+)?(?:requests?|calls?)\s*(?:\/|per)\s*day)/);
+  const rpmonthMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:api\s*)?(?:requests?|calls?)\s*(?:\/|per)\s*month/);
+
+  if (rpdMatch && !combined.includes('per model')) {
     rpd = parseInt(rpdMatch[1].replace(/,/g, ''), 10);
+    isEstimated = false;
+  } else if (rpmonthMatch) {
+    const monthly = parseInt(rpmonthMatch[1].replace(/,/g, ''), 10);
+    rpd = Math.max(1, Math.floor(monthly / 30));
+    isEstimated = false;
+  } else if (rph !== null) {
+    rpd = rph * 24;
+  } else if (combined.includes('tokens per day') && rpd === 20) {
+    rpd = 200; // Tránh gán nhầm limit 20 req/day của 1 model lẻ cho toàn provider
+  }
+
+  // Hạ ngưỡng mặc định nếu không parse được limit rõ ràng để tránh dính 429
+  if (isEstimated && rpm === 15 && rpd === 500) {
+    rpm = 5;
+    rpd = 100;
   }
 
   // Concurrency
@@ -235,13 +254,27 @@ async function main() {
       spec?.max_tokens ??
       32_768;
 
-    const maxOutputTokens =
+    const rawMaxOut =
       spec?.max_output_tokens ??
       Math.min(8_192, Math.floor(contextWindow / 4));
 
+    // Fix: Không bao giờ để max_output_tokens vượt quá context_window
+    const maxOutputTokens = Math.min(contextWindow, rawMaxOut);
+
+    const idLower = meta.model_id.toLowerCase();
     const isReasoning =
       spec?.supports_reasoning ??
-      /r1|qwq|thinking|reasoner|o1|o3|gpt-oss/i.test(meta.model_id);
+      /r1|qwq|thinking|reasoner|o1|o3|gpt-oss/i.test(idLower);
+
+    const isVision =
+      meta.vision ||
+      spec?.supports_vision ||
+      /(?:-vl\b|vision|multimodal)/i.test(idLower);
+
+    // Fix: T3_FALLBACK vẫn bật function_calling cho các chat model hiện đại (trừ embed/tts/ocr)
+    const isNonToolModel = /embed|whisper|tts|ocr|guard/i.test(idLower);
+    const hasFunctionCalling =
+      spec?.supports_function_calling ?? (tier === 'T3_FALLBACK' && !isNonToolModel);
 
     return {
       worker_uid: `${meta.provider_slug}::${meta.model_id}`,
@@ -253,8 +286,8 @@ async function main() {
       context_window: contextWindow,
       max_output_tokens: maxOutputTokens,
       capabilities: {
-        vision: Boolean(meta.vision || spec?.supports_vision),
-        function_calling: Boolean(spec?.supports_function_calling),
+        vision: Boolean(isVision),
+        function_calling: Boolean(hasFunctionCalling),
         parallel_function_calling: Boolean(spec?.supports_parallel_function_calling),
         reasoning: Boolean(isReasoning),
         structured_output: Boolean(spec?.supports_response_schema)
