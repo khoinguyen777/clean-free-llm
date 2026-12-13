@@ -21,6 +21,28 @@ const CUSTOM_PROVIDERS = [
   */
 ];
 
+const PROVIDER_PREFIX_MAP = {
+  'google-ai-studio': ['gemini/', 'vertex_ai/'],
+  'groq-cloud': ['groq/'],
+  'cohere': ['cohere_chat/', 'cohere/'],
+  'nvidia-nim': ['nvidia_nim/'],
+  'cloudflare-workers-ai': ['cloudflare/'],
+  'vercel-ai-gateway': ['vercel_ai_gateway/'],
+  'openrouter': ['openrouter/'],
+  'z-ai': ['zai/', 'zhipu/'],
+  'mistral': ['mistral/']
+};
+
+const DEFAULT_SAFE_PARAMS = [
+  'messages',
+  'model',
+  'temperature',
+  'top_p',
+  'max_tokens',
+  'stream',
+  'stop'
+];
+
 // Parse human-readable context strings like "262,144", "1024K", "1.05M" into integers
 function parseContextTokens(rawTokens, contextStr) {
   if (typeof rawTokens === 'number' && !Number.isNaN(rawTokens)) return rawTokens;
@@ -37,17 +59,143 @@ function parseContextTokens(rawTokens, contextStr) {
   return Math.round(num);
 }
 
+// Parse rate_limit and daily_limit strings into structured integers for Token Bucket
+function parseRateLimitText(rateText, dailyText) {
+  const combined = `${rateText || ''} | ${dailyText || ''}`.toLowerCase();
+  let isEstimated = false;
+
+  // RPM
+  let rpm = 15;
+  const rpmMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:rpm|requests\/min|requests per min)/);
+  const rpsMatch = combined.match(/(\d+)\s*(?:requests\/sec|rps)/);
+  const rphMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:requests\/hour|calls\/hour|\/hour)/);
+
+  if (rpmMatch) {
+    rpm = parseInt(rpmMatch[1].replace(/,/g, ''), 10);
+  } else if (rpsMatch) {
+    rpm = parseInt(rpsMatch[1], 10) * 60;
+  } else if (rphMatch) {
+    rpm = Math.max(1, Math.floor(parseInt(rphMatch[1].replace(/,/g, ''), 10) / 60));
+  } else {
+    isEstimated = true;
+  }
+
+  // TPM
+  let tpm = 30_000;
+  const tpmKMatch = combined.match(/(\d+(?:\.\d+)?)\s*k\s*tpm/);
+  const tpmMMatch = combined.match(/(\d+(?:\.\d+)?)\s*m\s*tpm/);
+  const tpmRawMatch = combined.match(/(\d+(?:,\d+)*)\s*tpm/);
+
+  if (tpmMMatch) {
+    tpm = Math.floor(parseFloat(tpmMMatch[1]) * 1_000_000);
+  } else if (tpmKMatch) {
+    tpm = Math.floor(parseFloat(tpmKMatch[1]) * 1_000);
+  } else if (tpmRawMatch) {
+    tpm = parseInt(tpmRawMatch[1].replace(/,/g, ''), 10);
+  }
+
+  // RPD
+  let rpd = 500;
+  const rpdMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:rpd|requests\/day|requests per day|calls\/day|free calls\/day)/);
+  if (rpdMatch) {
+    rpd = parseInt(rpdMatch[1].replace(/,/g, ''), 10);
+  }
+
+  // Concurrency
+  let concurrent = 5;
+  if (combined.includes('one request at a time') || combined.includes('one free request at a time')) {
+    concurrent = 1;
+  } else {
+    const concMatch = combined.match(/(\d+)\s*(?:concurrent|parallel)/);
+    if (concMatch) {
+      concurrent = parseInt(concMatch[1], 10);
+    }
+  }
+
+  return { rpm, tpm, rpd, concurrent, is_estimated: isEstimated };
+}
+
 // Normalize base URL so gateway can safely append /chat/completions
 function normalizeBaseUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
   return rawUrl.trim().replace(/\/+$/, '').replace(/\/infer$/, '');
 }
 
+// Strip provider prefix & ":free" suffix to get core model name for fuzzy matching
+function normalizeModelSlug(modelId) {
+  return String(modelId || '')
+    .toLowerCase()
+    .replace(/:(free|beta|exacto|preview|extended)$/g, '')
+    .replace(/^[^/]+\//, '')
+    .replace(/-preview$/g, '')
+    .trim();
+}
+
+// 3-Tier Lookup against LiteLLM capability dictionary
+function findLiteLLMMatch(providerSlug, modelId, litellmDict, normalizedIndex) {
+  const rawIdLower = modelId.toLowerCase();
+
+  // Tier 1: Exact provider prefix match
+  const prefixes = PROVIDER_PREFIX_MAP[providerSlug] || [];
+  for (const prefix of prefixes) {
+    const exactCandidate = `${prefix}${rawIdLower}`;
+    if (litellmDict[exactCandidate]) {
+      return { key: exactCandidate, spec: litellmDict[exactCandidate], tier: 'T1_EXACT' };
+    }
+    const strippedCandidate = `${prefix}${rawIdLower.replace(/:free$/, '')}`;
+    if (litellmDict[strippedCandidate]) {
+      return { key: strippedCandidate, spec: litellmDict[strippedCandidate], tier: 'T1_EXACT' };
+    }
+  }
+
+  if (litellmDict[rawIdLower]) {
+    return { key: rawIdLower, spec: litellmDict[rawIdLower], tier: 'T1_EXACT' };
+  }
+
+  // Tier 2: Normalized core model name match
+  const cleanCore = normalizeModelSlug(modelId);
+  const fuzzyKey = normalizedIndex.get(cleanCore);
+  if (fuzzyKey && litellmDict[fuzzyKey]) {
+    return { key: fuzzyKey, spec: litellmDict[fuzzyKey], tier: 'T2_FUZZY' };
+  }
+
+  // Tier 3: Safe fallback
+  return { key: null, spec: null, tier: 'T3_FALLBACK' };
+}
+
 async function main() {
-  const URL = 'https://raw.githubusercontent.com/nejib1/Free-LLM/main/data/providers.json';
-  const res = await fetch(URL);
-  if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
-  const data = await res.json();
+  const FREE_LLM_URL = 'https://raw.githubusercontent.com/nejib1/Free-LLM/main/data/providers.json';
+  const LITELLM_URL = 'https://raw.githubusercontent.com/BerriAI/litellm/refs/heads/main/model_prices_and_context_window.json';
+
+  const [freeRes, litellmRes] = await Promise.all([
+    fetch(FREE_LLM_URL),
+    fetch(LITELLM_URL)
+  ]);
+
+  if (!freeRes.ok) throw new Error(`Failed to fetch Free-LLM: ${freeRes.status}`);
+  if (!litellmRes.ok) throw new Error(`Failed to fetch LiteLLM: ${litellmRes.status}`);
+
+  const data = await freeRes.json();
+  const litellmRaw = await litellmRes.json();
+
+  // Build O(1) lookup index for LiteLLM chat models
+  const normalizedIndex = new Map();
+  for (const [key, spec] of Object.entries(litellmRaw)) {
+    if (key === 'sample_spec' || !spec || typeof spec !== 'object') continue;
+    if (spec.mode && spec.mode !== 'chat' && spec.mode !== 'completion') continue;
+
+    const core = normalizeModelSlug(key);
+    const existingKey = normalizedIndex.get(core);
+    if (!existingKey) {
+      normalizedIndex.set(core, key);
+    } else {
+      const existingLen = litellmRaw[existingKey]?.supported_openai_params?.length || 0;
+      const currentLen = spec.supported_openai_params?.length || 0;
+      if (currentLen > existingLen) {
+        normalizedIndex.set(core, key);
+      }
+    }
+  }
 
   const rawProviders = Array.isArray(data.providers) ? data.providers : [];
 
@@ -72,6 +220,73 @@ async function main() {
     return !isLocal && isOpenAICompat && !needsCard && !needsPhone && isFree && !isKeyPaidTrap;
   });
 
+  // Helper to enrich a model object with LiteLLM capabilities
+  function buildEnrichedModel(meta) {
+    const { key, spec, tier } = findLiteLLMMatch(
+      meta.provider_slug,
+      meta.model_id,
+      litellmRaw,
+      normalizedIndex
+    );
+
+    const contextWindow =
+      meta.raw_context_tokens ??
+      spec?.max_input_tokens ??
+      spec?.max_tokens ??
+      32_768;
+
+    const maxOutputTokens =
+      spec?.max_output_tokens ??
+      Math.min(8_192, Math.floor(contextWindow / 4));
+
+    const isReasoning =
+      spec?.supports_reasoning ??
+      /r1|qwq|thinking|reasoner|o1|o3|gpt-oss/i.test(meta.model_id);
+
+    return {
+      worker_uid: `${meta.provider_slug}::${meta.model_id}`,
+      key: meta.key,
+      model_id: meta.model_id,
+      model_name: meta.model_name,
+      provider_slug: meta.provider_slug,
+      // Capability Matrix (Spec 1.2)
+      context_window: contextWindow,
+      max_output_tokens: maxOutputTokens,
+      capabilities: {
+        vision: Boolean(meta.vision || spec?.supports_vision),
+        function_calling: Boolean(spec?.supports_function_calling),
+        parallel_function_calling: Boolean(spec?.supports_parallel_function_calling),
+        reasoning: Boolean(isReasoning),
+        structured_output: Boolean(spec?.supports_response_schema)
+      },
+      // Parameter Sanitizer Allowlist (Spec 1.2)
+      supported_openai_params:
+        Array.isArray(spec?.supported_openai_params) && spec.supported_openai_params.length > 0
+          ? spec.supported_openai_params
+          : DEFAULT_SAFE_PARAMS,
+      match_tier: tier,
+      litellm_matched_key: key,
+      // Internal sort metadata (kept lightweight)
+      _sort: {
+        ready: meta.required_params.length === 0 ? 1 : 0,
+        verified: meta.verified,
+        signup: meta.signup,
+        category: meta.category
+      },
+      _provider: {
+        slug: meta.provider_slug,
+        name: meta.provider_name,
+        base_url: meta.base_url,
+        required_params: meta.required_params,
+        verified: meta.verified,
+        signup: meta.signup,
+        category: meta.category,
+        rate_limit: meta.rate_limit,
+        daily_limit: meta.daily_limit
+      }
+    };
+  }
+
   // 2. Extract clean chat/vision models from upstream
   const upstreamModels = validProviders.flatMap(p => {
     const cleanUrl = normalizeBaseUrl(p.openai_base_url || p.base_url);
@@ -86,46 +301,48 @@ async function main() {
         if (paidTrapRegex.test(modelText)) return false;
         return true;
       })
-      .map(m => ({
-        worker_uid: `${p.slug}::${m.id}`,
-        key: m.key || `${p.slug}/${m.id}`,
-        model_id: m.id,
-        model_name: m.name || m.id,
-        context_tokens: parseContextTokens(m.context_tokens, m.context),
-        vision: Boolean(m.vision),
-        provider: p.name,
-        provider_slug: p.slug,
-        base_url: cleanUrl,
-        required_params: requiredParams,
-        verified: Boolean(p.verified),
-        signup: p.signup_requirement || 'unknown',
-        category: p.category || 'unknown',
-        rate_limit: p.rate_limit ?? null,
-        daily_limit: p.daily_limit ?? null
-      }));
+      .map(m =>
+        buildEnrichedModel({
+          key: m.key || `${p.slug}/${m.id}`,
+          model_id: m.id,
+          model_name: m.name || m.id,
+          raw_context_tokens: parseContextTokens(m.context_tokens, m.context),
+          vision: Boolean(m.vision),
+          provider_name: p.name,
+          provider_slug: p.slug,
+          base_url: cleanUrl,
+          required_params: requiredParams,
+          verified: Boolean(p.verified),
+          signup: p.signup_requirement || 'unknown',
+          category: p.category || 'unknown',
+          rate_limit: p.rate_limit ?? null,
+          daily_limit: p.daily_limit ?? null
+        })
+      );
   });
 
   // 3. Extract models from custom providers
   const customModels = CUSTOM_PROVIDERS.flatMap(cp => {
     const cleanUrl = normalizeBaseUrl(cp.base_url);
     if (!cleanUrl) return [];
-    return (Array.isArray(cp.models) ? cp.models : []).map(m => ({
-      worker_uid: `${cp.slug}::${m.id}`,
-      key: m.key || `${cp.slug}/${m.id}`,
-      model_id: m.id,
-      model_name: m.name || m.id,
-      context_tokens: m.context_tokens ?? null,
-      vision: Boolean(m.vision),
-      provider: cp.name,
-      provider_slug: cp.slug,
-      base_url: cleanUrl,
-      required_params: cp.required_params || [],
-      verified: Boolean(cp.verified),
-      signup: cp.signup || 'registration',
-      category: cp.category || 'permanent',
-      rate_limit: cp.rate_limit ?? null,
-      daily_limit: cp.daily_limit ?? null
-    }));
+    return (Array.isArray(cp.models) ? cp.models : []).map(m =>
+      buildEnrichedModel({
+        key: m.key || `${cp.slug}/${m.id}`,
+        model_id: m.id,
+        model_name: m.name || m.id,
+        raw_context_tokens: m.context_tokens ?? null,
+        vision: Boolean(m.vision),
+        provider_name: cp.name,
+        provider_slug: cp.slug,
+        base_url: cleanUrl,
+        required_params: cp.required_params || [],
+        verified: Boolean(cp.verified),
+        signup: cp.signup || 'registration',
+        category: cp.category || 'permanent',
+        rate_limit: cp.rate_limit ?? null,
+        daily_limit: cp.daily_limit ?? null
+      })
+    );
   });
 
   // 4. Merge, deduplicate by worker_uid, and sort by priority
@@ -134,37 +351,33 @@ async function main() {
     modelMap.set(m.worker_uid, m);
   }
 
-  const cleanedModels = Array.from(modelMap.values()).sort((a, b) => {
-    // Prioritize providers with no extra URL placeholders (like Cloudflare {account_id})
-    const aReady = a.required_params.length === 0 ? 1 : 0;
-    const bReady = b.required_params.length === 0 ? 1 : 0;
-    if (aReady !== bReady) return bReady - aReady;
-
-    if (a.verified !== b.verified) return Number(b.verified) - Number(a.verified);
-    const sDiff = (signupRank[b.signup] || 0) - (signupRank[a.signup] || 0);
+  const sortedModels = Array.from(modelMap.values()).sort((a, b) => {
+    if (a._sort.ready !== b._sort.ready) return b._sort.ready - a._sort.ready;
+    if (a._sort.verified !== b._sort.verified) return Number(b._sort.verified) - Number(a._sort.verified);
+    const sDiff = (signupRank[b._sort.signup] || 0) - (signupRank[a._sort.signup] || 0);
     if (sDiff !== 0) return sDiff;
-    const cDiff = (categoryRank[b.category] || 0) - (categoryRank[a.category] || 0);
+    const cDiff = (categoryRank[b._sort.category] || 0) - (categoryRank[a._sort.category] || 0);
     if (cDiff !== 0) return cDiff;
-    return (b.context_tokens || -1) - (a.context_tokens || -1);
+    return (b.context_window || -1) - (a.context_window || -1);
   });
 
-  // 5. Build clean provider summary from active models only
+  // 5. Build clean provider summary (with parsed numeric rate limits) & strip temp fields from models
   const providerMap = new Map();
-  for (const m of cleanedModels) {
-    if (!providerMap.has(m.provider_slug)) {
-      providerMap.set(m.provider_slug, {
-        slug: m.provider_slug,
-        name: m.provider,
-        base_url: m.base_url,
-        required_params: m.required_params,
-        verified: m.verified,
-        signup: m.signup,
-        category: m.category,
-        rate_limit: m.rate_limit,
-        daily_limit: m.daily_limit
+  const matchStats = { T1_EXACT: 0, T2_FUZZY: 0, T3_FALLBACK: 0 };
+
+  const cleanedModels = sortedModels.map(m => {
+    matchStats[m.match_tier]++;
+    const p = m._provider;
+    if (!providerMap.has(p.slug)) {
+      providerMap.set(p.slug, {
+        ...p,
+        parsed_limits: parseRateLimitText(p.rate_limit, p.daily_limit)
       });
     }
-  }
+    const { _sort, _provider, ...cleanModel } = m;
+    return cleanModel;
+  });
+
   const providerSummary = Array.from(providerMap.values());
 
   const output = {
@@ -172,12 +385,16 @@ async function main() {
     source_updated_at: data.updated_at || null,
     total_providers: providerSummary.length,
     total_models: cleanedModels.length,
+    match_stats: matchStats,
     providers: providerSummary,
     models: cleanedModels
   };
 
   fs.writeFileSync('clean_free_models.json', JSON.stringify(output, null, 2));
-  console.log(`Synced ${providerSummary.length} providers and ${cleanedModels.length} models successfully.`);
+  console.log(
+    `Synced ${providerSummary.length} providers and ${cleanedModels.length} models. Match stats:`,
+    matchStats
+  );
 }
 
 main().catch(err => {
