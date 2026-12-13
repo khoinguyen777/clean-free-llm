@@ -30,8 +30,29 @@ const PROVIDER_PREFIX_MAP = {
   'vercel-ai-gateway': ['vercel_ai_gateway/'],
   'openrouter': ['openrouter/'],
   'z-ai': ['zai/', 'zhipu/'],
-  'mistral': ['mistral/']
+  'mistral': ['mistral/'],
+  'fireworks-ai': ['fireworks_ai/'],
+  'together-ai': ['together_ai/'],
+  'deepinfra': ['deepinfra/'],
+  'cerebras': ['cerebras/'],
+  'sambanova': ['sambanova/'],
+  'github-models': ['github/'],
+  'perplexity': ['perplexity/'],
+  'deepseek': ['deepseek/'],
+  'xai': ['xai/']
 };
+
+// Canonical providers in LiteLLM with the most accurate token/capability specs
+const CANONICAL_LITELLM_PREFIXES = [
+  'gemini/',
+  'groq/',
+  'together_ai/',
+  'fireworks_ai/',
+  'deepseek/',
+  'mistral/',
+  'cohere_chat/',
+  'xai/'
+];
 
 const DEFAULT_SAFE_PARAMS = [
   'messages',
@@ -96,7 +117,7 @@ function parseRateLimitText(rateText, dailyText) {
     tpm = parseInt(tpmRawMatch[1].replace(/,/g, ''), 10);
   }
 
-  // RPD (Fix: bắt thêm managed requests, /month, và tính theo rph nếu có)
+  // RPD
   let rpd = 500;
   const rpdMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:rpd|(?:managed\s+|free\s+)?(?:requests?|calls?)\s*(?:\/|per)\s*day)/);
   const rpmonthMatch = combined.match(/(\d+(?:,\d+)*)\s*(?:api\s*)?(?:requests?|calls?)\s*(?:\/|per)\s*month/);
@@ -110,11 +131,10 @@ function parseRateLimitText(rateText, dailyText) {
     isEstimated = false;
   } else if (rph !== null) {
     rpd = rph * 24;
-  } else if (combined.includes('tokens per day') && rpd === 20) {
-    rpd = 200; // Tránh gán nhầm limit 20 req/day của 1 model lẻ cho toàn provider
+    isEstimated = false;
   }
 
-  // Hạ ngưỡng mặc định nếu không parse được limit rõ ràng để tránh dính 429
+  // Lower default thresholds if limits aren't explicitly parsed to avoid 429s
   if (isEstimated && rpm === 15 && rpd === 500) {
     rpm = 5;
     rpd = 100;
@@ -140,19 +160,46 @@ function normalizeBaseUrl(rawUrl) {
   return rawUrl.trim().replace(/\/+$/, '').replace(/\/infer$/, '');
 }
 
-// Strip provider prefix & ":free" suffix to get core model name for fuzzy matching
+// Strip provider prefixes, routing tags, quantization suffixes, and normalize delimiters
 function normalizeModelSlug(modelId) {
-  return String(modelId || '')
-    .toLowerCase()
-    .replace(/:(free|beta|exacto|preview|extended)$/g, '')
-    .replace(/^[^/]+\//, '')
-    .replace(/-preview$/g, '')
-    .trim();
+  let slug = String(modelId || '').toLowerCase().trim();
+
+  // Strip routing tags (:free, :beta, etc.) and provider namespaces (keep final segment)
+  slug = slug
+    .replace(/:(free|beta|exacto|preview|extended|nitro|floor)$/g, '')
+    .replace(/^.*\//, '');
+
+  // Strip vendor prefixes when glued with dashes (e.g. meta-llama-3 -> llama-3, qwen-2.5 -> qwen2.5)
+  slug = slug
+    .replace(/^(meta-|mistralai-|deepseek-ai-|google-|qwen-)/, '')
+    .replace(/(\d)\.(\d)/g, '$1-$2'); // 2.5 -> 2-5, 3.3 -> 3-3
+
+  // Iteratively strip deployment/quantization/variant suffixes
+  slug = slug
+    .replace(/-(instruct|chat|it|turbo|preview|exp|experimental|fp8|fp16|bf16|int4|int8|awq|gptq|hf|v\d+)$/g, '')
+    .replace(/-(instruct|chat|it|turbo|preview)$/g, '');
+
+  return slug.trim();
+}
+
+// Score LiteLLM spec quality so canonical entries win collisions in normalizedIndex
+function scoreLiteLLMSpec(key, spec) {
+  let score = 0;
+  const keyLower = key.toLowerCase();
+
+  if (CANONICAL_LITELLM_PREFIXES.some(p => keyLower.startsWith(p))) score += 50;
+  if (!keyLower.includes(':free')) score += 20;
+  if (spec.max_input_tokens) score += 15;
+  if (spec.supports_function_calling) score += 10;
+  score += Math.min(20, spec.supported_openai_params?.length || 0);
+
+  return score;
 }
 
 // 3-Tier Lookup against LiteLLM capability dictionary
 function findLiteLLMMatch(providerSlug, modelId, litellmDict, normalizedIndex) {
   const rawIdLower = modelId.toLowerCase();
+  const strippedRaw = rawIdLower.replace(/:free$/, '');
 
   // Tier 1: Exact provider prefix match
   const prefixes = PROVIDER_PREFIX_MAP[providerSlug] || [];
@@ -161,7 +208,7 @@ function findLiteLLMMatch(providerSlug, modelId, litellmDict, normalizedIndex) {
     if (litellmDict[exactCandidate]) {
       return { key: exactCandidate, spec: litellmDict[exactCandidate], tier: 'T1_EXACT' };
     }
-    const strippedCandidate = `${prefix}${rawIdLower.replace(/:free$/, '')}`;
+    const strippedCandidate = `${prefix}${strippedRaw}`;
     if (litellmDict[strippedCandidate]) {
       return { key: strippedCandidate, spec: litellmDict[strippedCandidate], tier: 'T1_EXACT' };
     }
@@ -170,12 +217,15 @@ function findLiteLLMMatch(providerSlug, modelId, litellmDict, normalizedIndex) {
   if (litellmDict[rawIdLower]) {
     return { key: rawIdLower, spec: litellmDict[rawIdLower], tier: 'T1_EXACT' };
   }
+  if (litellmDict[strippedRaw]) {
+    return { key: strippedRaw, spec: litellmDict[strippedRaw], tier: 'T1_EXACT' };
+  }
 
   // Tier 2: Normalized core model name match
   const cleanCore = normalizeModelSlug(modelId);
-  const fuzzyKey = normalizedIndex.get(cleanCore);
-  if (fuzzyKey && litellmDict[fuzzyKey]) {
-    return { key: fuzzyKey, spec: litellmDict[fuzzyKey], tier: 'T2_FUZZY' };
+  const fuzzyEntry = normalizedIndex.get(cleanCore);
+  if (fuzzyEntry && litellmDict[fuzzyEntry.key]) {
+    return { key: fuzzyEntry.key, spec: litellmDict[fuzzyEntry.key], tier: 'T2_FUZZY' };
   }
 
   // Tier 3: Safe fallback
@@ -197,22 +247,20 @@ async function main() {
   const data = await freeRes.json();
   const litellmRaw = await litellmRes.json();
 
-  // Build O(1) lookup index for LiteLLM chat models
+  // Build O(1) quality-ranked lookup index for LiteLLM chat models
   const normalizedIndex = new Map();
   for (const [key, spec] of Object.entries(litellmRaw)) {
     if (key === 'sample_spec' || !spec || typeof spec !== 'object') continue;
     if (spec.mode && spec.mode !== 'chat' && spec.mode !== 'completion') continue;
 
     const core = normalizeModelSlug(key);
-    const existingKey = normalizedIndex.get(core);
-    if (!existingKey) {
-      normalizedIndex.set(core, key);
-    } else {
-      const existingLen = litellmRaw[existingKey]?.supported_openai_params?.length || 0;
-      const currentLen = spec.supported_openai_params?.length || 0;
-      if (currentLen > existingLen) {
-        normalizedIndex.set(core, key);
-      }
+    if (!core) continue;
+
+    const score = scoreLiteLLMSpec(key, spec);
+    const existing = normalizedIndex.get(core);
+
+    if (!existing || score > existing.score) {
+      normalizedIndex.set(core, { key, score });
     }
   }
 
@@ -258,7 +306,6 @@ async function main() {
       spec?.max_output_tokens ??
       Math.min(8_192, Math.floor(contextWindow / 4));
 
-    // Fix: Không bao giờ để max_output_tokens vượt quá context_window
     const maxOutputTokens = Math.min(contextWindow, rawMaxOut);
 
     const idLower = meta.model_id.toLowerCase();
@@ -271,7 +318,6 @@ async function main() {
       spec?.supports_vision ||
       /(?:-vl\b|vision|multimodal)/i.test(idLower);
 
-    // Fix: T3_FALLBACK vẫn bật function_calling cho các chat model hiện đại (trừ embed/tts/ocr)
     const isNonToolModel = /embed|whisper|tts|ocr|guard/i.test(idLower);
     const hasFunctionCalling =
       spec?.supports_function_calling ?? (tier === 'T3_FALLBACK' && !isNonToolModel);
@@ -282,7 +328,6 @@ async function main() {
       model_id: meta.model_id,
       model_name: meta.model_name,
       provider_slug: meta.provider_slug,
-      // Capability Matrix (Spec 1.2)
       context_window: contextWindow,
       max_output_tokens: maxOutputTokens,
       capabilities: {
@@ -292,14 +337,12 @@ async function main() {
         reasoning: Boolean(isReasoning),
         structured_output: Boolean(spec?.supports_response_schema)
       },
-      // Parameter Sanitizer Allowlist (Spec 1.2)
       supported_openai_params:
         Array.isArray(spec?.supported_openai_params) && spec.supported_openai_params.length > 0
           ? spec.supported_openai_params
           : DEFAULT_SAFE_PARAMS,
       match_tier: tier,
       litellm_matched_key: key,
-      // Internal sort metadata (kept lightweight)
       _sort: {
         ready: meta.required_params.length === 0 ? 1 : 0,
         verified: meta.verified,
@@ -394,7 +437,7 @@ async function main() {
     return (b.context_window || -1) - (a.context_window || -1);
   });
 
-  // 5. Build clean provider summary (with parsed numeric rate limits) & strip temp fields from models
+  // 5. Build clean provider summary & strip temp fields from models
   const providerMap = new Map();
   const matchStats = { T1_EXACT: 0, T2_FUZZY: 0, T3_FALLBACK: 0 };
 
