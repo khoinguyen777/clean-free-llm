@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-15T00:50:23.434Z",
-  "source_updated_at": "2026-12-11T23:45:35+01:00",
-  "total_providers": 39,
-  "total_models": 195,
+  "synced_at": "2026-12-16T01:59:24.718Z",
+  "source_updated_at": "2026-12-14T09:46:16+01:00",
+  "total_providers": 40,
+  "total_models": 202,
   "match_stats": {
     "T1_EXACT": 60,
-    "T2_FUZZY": 54,
-    "T3_FALLBACK": 81
+    "T2_FUZZY": 59,
+    "T3_FALLBACK": 83
   },
   "providers": [
     {
@@ -37,6 +37,24 @@
       "category": "permanent",
       "rate_limit": "Varies by model (per-model limits are now shown only inside AI Studio)",
       "daily_limit": "Varies by model (shown in AI Studio). Free: Gemini 4 Hydrogen, Gemini 3.x Flash / Flash-Lite and Gemma 4; Gemini 3.x Pro and the other Gemini 4 models are paid",
+      "parsed_limits": {
+        "rpm": 5,
+        "tpm": 30000,
+        "rpd": 100,
+        "concurrent": 5,
+        "is_estimated": true
+      }
+    },
+    {
+      "slug": "grexlabs",
+      "name": "GrexLabs",
+      "base_url": "https://www.grexlabs.in/api/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "no",
+      "category": "permanent",
+      "rate_limit": "Unlimited (fair use)",
+      "daily_limit": "No daily counter",
       "parsed_limits": {
         "rpm": 5,
         "tpm": 30000,
@@ -932,6 +950,60 @@
       "litellm_matched_key": "gemini/gemini-3.6-flash"
     },
     {
+      "worker_uid": "grexlabs::auto:free",
+      "key": "auto",
+      "model_id": "auto:free",
+      "model_name": "Auto (free pick)",
+      "provider_slug": "grexlabs",
+      "context_window": 1000000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "fireworks_ai/accounts/fireworks/routers/auto"
+    },
+    {
+      "worker_uid": "grexlabs::nvidia/nemotron-3-ultra-550b-a55b:free",
+      "key": "nvidia-nemotron-3-ultra-550b",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "model_name": "NVIDIA Nemotron 3 Ultra 550B A55B",
+      "provider_slug": "grexlabs",
+      "context_window": 1000000,
+      "max_output_tokens": 512288,
+      "capabilities": {
+        "vision": false,
+        "function_calling": false,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "together_ai/nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    {
       "worker_uid": "kilo-gateway::nvidia/nemotron-3.5-lightning:free",
       "key": "nemotron-3.5-lightning",
       "model_id": "nvidia/nemotron-3.5-lightning:free",
@@ -1364,6 +1436,60 @@
       "litellm_matched_key": "gemini/gemma-4-31b-it"
     },
     {
+      "worker_uid": "grexlabs::deepseek/deepseek-v4:free",
+      "key": "deepseek-v4",
+      "model_id": "deepseek/deepseek-v4:free",
+      "model_name": "DeepSeek V4",
+      "provider_slug": "grexlabs",
+      "context_window": 256000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": false,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "deepseek/deepseek-chat"
+    },
+    {
+      "worker_uid": "grexlabs::moonshotai/kimi-k4:free",
+      "key": "moonshot-kimi-k4",
+      "model_id": "moonshotai/kimi-k4:free",
+      "model_name": "Moonshot Kimi K4",
+      "provider_slug": "grexlabs",
+      "context_window": 256000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
       "worker_uid": "kilo-gateway::nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "key": "nemotron-3-nano-omni-reasoning",
       "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -1740,6 +1866,87 @@
       ],
       "match_tier": "T1_EXACT",
       "litellm_matched_key": "c4ai-aya-expanse-32b"
+    },
+    {
+      "worker_uid": "grexlabs::google/gemma-4-31b-it:free",
+      "key": "google-gemma-4-31b",
+      "model_id": "google/gemma-4-31b-it:free",
+      "model_name": "Google Gemma 4 31B IT",
+      "provider_slug": "grexlabs",
+      "context_window": 128000,
+      "max_output_tokens": 32768,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "gemini/gemma-4-31b-it"
+    },
+    {
+      "worker_uid": "grexlabs::baidu/ernie-5.5-flash-preview:free",
+      "key": "baidu-ernie-5.5-flash",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "model_name": "Baidu ERNIE 5.5 Flash Preview",
+      "provider_slug": "grexlabs",
+      "context_window": 128000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "grexlabs::nvidia/nemotron-3.5-super-vl:free",
+      "key": "nvidia-nemotron-3.5-super-vl",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "model_name": "NVIDIA Nemotron 3.5 Super VL",
+      "provider_slug": "grexlabs",
+      "context_window": 128000,
+      "max_output_tokens": 128000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "kyma/nemotron-3.5-super-vl"
     },
     {
       "worker_uid": "nlp-cloud::gpt-oss-120b",
