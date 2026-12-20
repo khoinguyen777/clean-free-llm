@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-19T20:57:33.236Z",
-  "source_updated_at": "2026-12-18T02:10:23+01:00",
-  "total_providers": 40,
-  "total_models": 203,
+  "synced_at": "2026-12-20T03:57:09.604Z",
+  "source_updated_at": "2026-12-19T21:10:37+01:00",
+  "total_providers": 41,
+  "total_models": 211,
   "match_stats": {
-    "T1_EXACT": 60,
-    "T2_FUZZY": 59,
-    "T3_FALLBACK": 84
+    "T1_EXACT": 65,
+    "T2_FUZZY": 61,
+    "T3_FALLBACK": 85
   },
   "providers": [
     {
@@ -79,6 +79,24 @@
         "rpd": 100,
         "concurrent": 5,
         "is_estimated": true
+      }
+    },
+    {
+      "slug": "vaaya",
+      "name": "Vaaya",
+      "base_url": "https://vaaya.ai/api/llm/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "no",
+      "category": "permanent",
+      "rate_limit": "30 requests per minute",
+      "daily_limit": "200,000 tokens per day, shared across free models",
+      "parsed_limits": {
+        "rpm": 30,
+        "tpm": 30000,
+        "rpd": 500,
+        "concurrent": 5,
+        "is_estimated": false
       }
     },
     {
@@ -316,24 +334,6 @@
       }
     },
     {
-      "slug": "vaaya",
-      "name": "Vaaya",
-      "base_url": "https://vaaya.ai/api/llm/v1",
-      "required_params": [],
-      "verified": true,
-      "signup": "registration",
-      "category": "permanent",
-      "rate_limit": "30 requests per minute",
-      "daily_limit": "200,000 tokens per day, shared across free models",
-      "parsed_limits": {
-        "rpm": 30,
-        "tpm": 30000,
-        "rpd": 500,
-        "concurrent": 5,
-        "is_estimated": false
-      }
-    },
-    {
       "slug": "sea-lion",
       "name": "SEA-LION API",
       "base_url": "https://api.sea-lion.ai/v1",
@@ -568,6 +568,24 @@
       }
     },
     {
+      "slug": "poixe-aipoixe-ai",
+      "name": "Poixe AI",
+      "base_url": "https://api.poixe.com/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "registration",
+      "category": "renewable",
+      "rate_limit": "Large-model group: 2 RPM; small-model group: 20 RPM",
+      "daily_limit": "Large group 5 requests/day (20 after a top-up); small group 50 requests/day (1,000 after a top-up)",
+      "parsed_limits": {
+        "rpm": 2,
+        "tpm": 30000,
+        "rpd": 5,
+        "concurrent": 5,
+        "is_estimated": false
+      }
+    },
+    {
       "slug": "nvidia-nim",
       "name": "NVIDIA NIM",
       "base_url": "https://integrate.api.nvidia.com/v1",
@@ -761,33 +779,6 @@
       "litellm_matched_key": null
     },
     {
-      "worker_uid": "google-ai-studio::gemini-4-hydrogen",
-      "key": "gemini-4-hydrogen",
-      "model_id": "gemini-4-hydrogen",
-      "model_name": "Gemini 4 Hydrogen",
-      "provider_slug": "google-ai-studio",
-      "context_window": 1048576,
-      "max_output_tokens": 1048576,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": true,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T1_EXACT",
-      "litellm_matched_key": "gemini/gemini-4-hydrogen"
-    },
-    {
       "worker_uid": "kilo-gateway::baidu/ernie-5.5-flash-preview:free",
       "key": "ernie-5.5-flash",
       "model_id": "baidu/ernie-5.5-flash-preview:free",
@@ -948,6 +939,60 @@
       ],
       "match_tier": "T1_EXACT",
       "litellm_matched_key": "gemini/gemini-3.6-flash"
+    },
+    {
+      "worker_uid": "google-ai-studio::gemini-4-hydrogen",
+      "key": "gemini-4-hydrogen",
+      "model_id": "gemini-4-hydrogen",
+      "model_name": "Gemini 4 Hydrogen",
+      "provider_slug": "google-ai-studio",
+      "context_window": 1000000,
+      "max_output_tokens": 1000000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T1_EXACT",
+      "litellm_matched_key": "gemini/gemini-4-hydrogen"
+    },
+    {
+      "worker_uid": "google-ai-studio::gemini-helium",
+      "key": "gemini-helium",
+      "model_id": "gemini-helium",
+      "model_name": "Gemini Helium",
+      "provider_slug": "google-ai-studio",
+      "context_window": 1000000,
+      "max_output_tokens": 1000000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T1_EXACT",
+      "litellm_matched_key": "gemini/gemini-helium"
     },
     {
       "worker_uid": "grexlabs::auto:free",
@@ -1166,6 +1211,33 @@
       "litellm_matched_key": "deepseek/deepseek-v4-flash"
     },
     {
+      "worker_uid": "vaaya::deepseek/deepseek-v4-flash:free",
+      "key": "deepseek-v4-flash",
+      "model_id": "deepseek/deepseek-v4-flash:free",
+      "model_name": "DeepSeek V4 Flash",
+      "provider_slug": "vaaya",
+      "context_window": 1000000,
+      "max_output_tokens": 393216,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T1_EXACT",
+      "litellm_matched_key": "deepseek/deepseek-v4-flash"
+    },
+    {
       "worker_uid": "plugsky::plugsky-micro",
       "key": "plugsky-micro",
       "model_id": "plugsky-micro",
@@ -1299,6 +1371,33 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "together_ai/moonshotai/Kimi-K2.6"
+    },
+    {
+      "worker_uid": "vaaya::google/gemma-4-26b-a4b-it:free",
+      "key": "gemma-4-26b",
+      "model_id": "google/gemma-4-26b-a4b-it:free",
+      "model_name": "Gemma 4 26B",
+      "provider_slug": "vaaya",
+      "context_window": 262000,
+      "max_output_tokens": 32768,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "gemini/gemma-4-26b-a4b-it"
     },
     {
       "worker_uid": "cohere::command-a-03-2025",
@@ -1684,6 +1783,87 @@
       "model_id": "openai/gpt-oss-20b",
       "model_name": "GPT-OSS 20B",
       "provider_slug": "pollinations-ai",
+      "context_window": 131000,
+      "max_output_tokens": 32768,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
+    },
+    {
+      "worker_uid": "vaaya::vaaya/free",
+      "key": "vaaya",
+      "model_id": "vaaya/free",
+      "model_name": "Vaaya Free (default: GPT-OSS 120B)",
+      "provider_slug": "vaaya",
+      "context_window": 131000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "vaaya::openai/gpt-oss-120b:free",
+      "key": "gpt-oss-120b",
+      "model_id": "openai/gpt-oss-120b:free",
+      "model_name": "GPT-OSS 120B",
+      "provider_slug": "vaaya",
+      "context_window": 131000,
+      "max_output_tokens": 32768,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/gpt-oss-120b"
+    },
+    {
+      "worker_uid": "vaaya::openai/gpt-oss-20b:free",
+      "key": "gpt-oss-20b",
+      "model_id": "openai/gpt-oss-20b:free",
+      "model_name": "GPT-OSS 20B",
+      "provider_slug": "vaaya",
       "context_window": 131000,
       "max_output_tokens": 32768,
       "capabilities": {
@@ -3218,33 +3398,6 @@
       "litellm_matched_key": "deepseek-v4-flash"
     },
     {
-      "worker_uid": "vaaya::deepseek/deepseek-v4-flash:free",
-      "key": "deepseek-v4-flash",
-      "model_id": "deepseek/deepseek-v4-flash:free",
-      "model_name": "DeepSeek V4 Flash",
-      "provider_slug": "vaaya",
-      "context_window": 1000000,
-      "max_output_tokens": 393216,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": true,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T1_EXACT",
-      "litellm_matched_key": "deepseek/deepseek-v4-flash"
-    },
-    {
       "worker_uid": "sea-lion::aisingapore/Qwen-SEA-LION-v4.5-27B-IT",
       "key": "qwen-sea-lion-v4.5-27b",
       "model_id": "aisingapore/Qwen-SEA-LION-v4.5-27B-IT",
@@ -3270,114 +3423,6 @@
       ],
       "match_tier": "T3_FALLBACK",
       "litellm_matched_key": null
-    },
-    {
-      "worker_uid": "vaaya::google/gemma-4-26b-a4b-it:free",
-      "key": "gemma-4-26b",
-      "model_id": "google/gemma-4-26b-a4b-it:free",
-      "model_name": "Gemma 4 26B",
-      "provider_slug": "vaaya",
-      "context_window": 262000,
-      "max_output_tokens": 32768,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "gemini/gemma-4-26b-a4b-it"
-    },
-    {
-      "worker_uid": "vaaya::vaaya/free",
-      "key": "vaaya",
-      "model_id": "vaaya/free",
-      "model_name": "Vaaya Free (default: GPT-OSS 120B)",
-      "provider_slug": "vaaya",
-      "context_window": 131000,
-      "max_output_tokens": 8192,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
-    },
-    {
-      "worker_uid": "vaaya::openai/gpt-oss-120b:free",
-      "key": "gpt-oss-120b",
-      "model_id": "openai/gpt-oss-120b:free",
-      "model_name": "GPT-OSS 120B",
-      "provider_slug": "vaaya",
-      "context_window": 131000,
-      "max_output_tokens": 32768,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/gpt-oss-120b"
-    },
-    {
-      "worker_uid": "vaaya::openai/gpt-oss-20b:free",
-      "key": "gpt-oss-20b",
-      "model_id": "openai/gpt-oss-20b:free",
-      "model_name": "GPT-OSS 20B",
-      "provider_slug": "vaaya",
-      "context_window": 131000,
-      "max_output_tokens": 32768,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
     },
     {
       "worker_uid": "sea-lion::aisingapore/Llama-SEA-LION-v3.5-70B-R",
@@ -4755,6 +4800,195 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "novita/Sao10K/L3-8B-Stheno-v3.2"
+    },
+    {
+      "worker_uid": "poixe-aipoixe-ai::gpt-4o-mini:free",
+      "key": "gpt-4o-mini",
+      "model_id": "gpt-4o-mini:free",
+      "model_name": "GPT-4o mini",
+      "provider_slug": "poixe-aipoixe-ai",
+      "context_window": 4000,
+      "max_output_tokens": 4000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": false,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T1_EXACT",
+      "litellm_matched_key": "gpt-4o-mini"
+    },
+    {
+      "worker_uid": "poixe-aipoixe-ai::gpt-4.1-mini:free",
+      "key": "gpt-4.1-mini",
+      "model_id": "gpt-4.1-mini:free",
+      "model_name": "GPT-4.1 mini",
+      "provider_slug": "poixe-aipoixe-ai",
+      "context_window": 4000,
+      "max_output_tokens": 4000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": false,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T1_EXACT",
+      "litellm_matched_key": "gpt-4.1-mini"
+    },
+    {
+      "worker_uid": "poixe-aipoixe-ai::gpt-4.1-nano:free",
+      "key": "gpt-4.1-nano",
+      "model_id": "gpt-4.1-nano:free",
+      "model_name": "GPT-4.1 nano",
+      "provider_slug": "poixe-aipoixe-ai",
+      "context_window": 4000,
+      "max_output_tokens": 4000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": false,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T1_EXACT",
+      "litellm_matched_key": "gpt-4.1-nano"
+    },
+    {
+      "worker_uid": "poixe-aipoixe-ai::gpt-5-mini:free",
+      "key": "gpt-5-mini",
+      "model_id": "gpt-5-mini:free",
+      "model_name": "GPT-5 mini",
+      "provider_slug": "poixe-aipoixe-ai",
+      "context_window": 4000,
+      "max_output_tokens": 4000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T1_EXACT",
+      "litellm_matched_key": "gpt-5-mini"
+    },
+    {
+      "worker_uid": "poixe-aipoixe-ai::gpt-oss-120b:free",
+      "key": "gpt-oss-120b",
+      "model_id": "gpt-oss-120b:free",
+      "model_name": "GPT OSS 120B",
+      "provider_slug": "poixe-aipoixe-ai",
+      "context_window": 4000,
+      "max_output_tokens": 4000,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/gpt-oss-120b"
+    },
+    {
+      "worker_uid": "poixe-aipoixe-ai::gpt-oss-20b:free",
+      "key": "gpt-oss-20b",
+      "model_id": "gpt-oss-20b:free",
+      "model_name": "GPT OSS 20B",
+      "provider_slug": "poixe-aipoixe-ai",
+      "context_window": 4000,
+      "max_output_tokens": 4000,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
+    },
+    {
+      "worker_uid": "poixe-aipoixe-ai::claude-3-5-haiku-20241022:free",
+      "key": "claude-3.5-haiku",
+      "model_id": "claude-3-5-haiku-20241022:free",
+      "model_name": "Claude 3.5 Haiku",
+      "provider_slug": "poixe-aipoixe-ai",
+      "context_window": 4000,
+      "max_output_tokens": 1000,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
     },
     {
       "worker_uid": "nvidia-nim::z-ai/glm-5.3-flash",
