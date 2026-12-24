@@ -1,11 +1,11 @@
 {
-  "synced_at": "2026-12-23T22:39:26.603Z",
-  "source_updated_at": "2026-12-22T06:16:57+01:00",
-  "total_providers": 40,
-  "total_models": 199,
+  "synced_at": "2026-12-24T05:12:40.624Z",
+  "source_updated_at": "2026-12-23T19:30:51+01:00",
+  "total_providers": 41,
+  "total_models": 200,
   "match_stats": {
     "T1_EXACT": 60,
-    "T2_FUZZY": 55,
+    "T2_FUZZY": 56,
     "T3_FALLBACK": 84
   },
   "providers": [
@@ -187,6 +187,24 @@
         "rpd": 50,
         "concurrent": 5,
         "is_estimated": false
+      }
+    },
+    {
+      "slug": "dl-new",
+      "name": "dl.new",
+      "base_url": "https://api.dl.new/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "no",
+      "category": "renewable",
+      "rate_limit": "No per-minute limit published; standard route (providers measured at 60 tok/s or more)",
+      "daily_limit": "No daily limit published",
+      "parsed_limits": {
+        "rpm": 5,
+        "tpm": 30000,
+        "rpd": 100,
+        "concurrent": 5,
+        "is_estimated": true
       }
     },
     {
@@ -2190,6 +2208,33 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "together_ai/zai-org/GLM-5.3"
+    },
+    {
+      "worker_uid": "dl-new::deepseek/deepseek-v4.1-flash-1214",
+      "key": "deepseek-v4.1-flash",
+      "model_id": "deepseek/deepseek-v4.1-flash-1214",
+      "model_name": "DeepSeek V4.1 Flash",
+      "provider_slug": "dl-new",
+      "context_window": 1048576,
+      "max_output_tokens": 1048576,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
       "worker_uid": "inferaft::deepseek-v4.1-flash",
