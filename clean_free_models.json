@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-24T22:33:46.701Z",
+  "synced_at": "2026-12-25T04:57:16.017Z",
   "source_updated_at": "2026-12-23T19:30:51+01:00",
   "total_providers": 41,
   "total_models": 200,
   "match_stats": {
     "T1_EXACT": 60,
-    "T2_FUZZY": 56,
-    "T3_FALLBACK": 84
+    "T2_FUZZY": 62,
+    "T3_FALLBACK": 78
   },
   "providers": [
     {
@@ -785,13 +785,13 @@
       "model_name": "Reflection Beam 1.0 Contributor",
       "provider_slug": "kilo-gateway",
       "context_window": 1050000,
-      "max_output_tokens": 8192,
+      "max_output_tokens": 131072,
       "capabilities": {
         "vision": false,
         "function_calling": true,
         "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
+        "reasoning": true,
+        "structured_output": true
       },
       "supported_openai_params": [
         "messages",
@@ -802,8 +802,8 @@
         "stream",
         "stop"
       ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "opencode_go/beam-contributor"
     },
     {
       "worker_uid": "pollinations-ai::deepseek/deepseek-v4.1-flash-1017",
@@ -3242,13 +3242,13 @@
       "model_name": "Reflection Beam Contributor (free)",
       "provider_slug": "bazaarlink",
       "context_window": 1050000,
-      "max_output_tokens": 8192,
+      "max_output_tokens": 131072,
       "capabilities": {
         "vision": false,
         "function_calling": true,
         "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
+        "reasoning": true,
+        "structured_output": true
       },
       "supported_openai_params": [
         "messages",
@@ -3259,8 +3259,8 @@
         "stream",
         "stop"
       ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "opencode_go/beam-contributor"
     },
     {
       "worker_uid": "vercel-ai-gateway::reflection/beam-contributor",
@@ -3269,13 +3269,13 @@
       "model_name": "Beam 1.0 Contributor",
       "provider_slug": "vercel-ai-gateway",
       "context_window": 1050000,
-      "max_output_tokens": 8192,
+      "max_output_tokens": 131072,
       "capabilities": {
         "vision": false,
         "function_calling": true,
         "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
+        "reasoning": true,
+        "structured_output": true
       },
       "supported_openai_params": [
         "messages",
@@ -3286,8 +3286,8 @@
         "stream",
         "stop"
       ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "opencode_go/beam-contributor"
     },
     {
       "worker_uid": "token-harbor::deepseek-v4.1-flash:free",
@@ -3539,13 +3539,13 @@
       "model_name": "Nemotron 3.5 Lightning (free)",
       "provider_slug": "vercel-ai-gateway",
       "context_window": 1000000,
-      "max_output_tokens": 8192,
+      "max_output_tokens": 262144,
       "capabilities": {
         "vision": false,
         "function_calling": true,
         "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
+        "reasoning": true,
+        "structured_output": true
       },
       "supported_openai_params": [
         "messages",
@@ -3556,8 +3556,8 @@
         "stream",
         "stop"
       ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "opencode/nemotron-3.5-lightning-free"
     },
     {
       "worker_uid": "vercel-ai-gateway::minimax/minimax-m3.1-flash",
@@ -3720,6 +3720,33 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "dashscope/qwen3.7-flash"
+    },
+    {
+      "worker_uid": "bazaarlink::nvidia/nemotron-3.5-lightning-free:free",
+      "key": "nemotron-3.5-lightning",
+      "model_id": "nvidia/nemotron-3.5-lightning-free:free",
+      "model_name": "Nemotron 3.5 Lightning (free)",
+      "provider_slug": "bazaarlink",
+      "context_window": 262144,
+      "max_output_tokens": 262144,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "opencode/nemotron-3.5-lightning-free"
     },
     {
       "worker_uid": "aihubmix::gemma-4-31b-it-free",
@@ -4322,33 +4349,6 @@
       "model_name": "L3.3 MS Nevoria 70B",
       "provider_slug": "meganova",
       "context_window": 65000,
-      "max_output_tokens": 8192,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
-    },
-    {
-      "worker_uid": "bazaarlink::nvidia/nemotron-3.5-lightning-free:free",
-      "key": "nemotron-3.5-lightning",
-      "model_id": "nvidia/nemotron-3.5-lightning-free:free",
-      "model_name": "Nemotron 3.5 Lightning (free)",
-      "provider_slug": "bazaarlink",
-      "context_window": 32768,
       "max_output_tokens": 8192,
       "capabilities": {
         "vision": false,
@@ -5483,12 +5483,12 @@
       "model_name": "Nemotron 3.5 Super VL (free)",
       "provider_slug": "llmtr",
       "context_window": 1000000,
-      "max_output_tokens": 8192,
+      "max_output_tokens": 131072,
       "capabilities": {
         "vision": true,
         "function_calling": true,
         "parallel_function_calling": false,
-        "reasoning": false,
+        "reasoning": true,
         "structured_output": false
       },
       "supported_openai_params": [
@@ -5500,8 +5500,8 @@
         "stream",
         "stop"
       ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "opencode/nemotron-3.5-super-vl-free"
     },
     {
       "worker_uid": "llmtr::evren/glm-5.3-fp8",
