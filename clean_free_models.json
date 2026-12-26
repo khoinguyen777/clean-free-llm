@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-25T22:32:53.338Z",
-  "source_updated_at": "2026-12-23T19:30:51+01:00",
-  "total_providers": 41,
-  "total_models": 200,
+  "synced_at": "2026-12-26T04:55:04.311Z",
+  "source_updated_at": "2026-12-25T17:01:35+01:00",
+  "total_providers": 44,
+  "total_models": 209,
   "match_stats": {
     "T1_EXACT": 60,
-    "T2_FUZZY": 62,
-    "T3_FALLBACK": 78
+    "T2_FUZZY": 70,
+    "T3_FALLBACK": 79
   },
   "providers": [
     {
@@ -154,6 +154,24 @@
       }
     },
     {
+      "slug": "flopmesh",
+      "name": "FLOPMesh",
+      "base_url": "https://api.flopmesh.com/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "no",
+      "category": "permanent",
+      "rate_limit": "30 requests/min and 4 concurrent requests per key (provider-stated)",
+      "daily_limit": "Not published",
+      "parsed_limits": {
+        "rpm": 30,
+        "tpm": 30000,
+        "rpd": 500,
+        "concurrent": 4,
+        "is_estimated": false
+      }
+    },
+    {
       "slug": "ai-horde",
       "name": "AI Horde (OpenAI-compatible front)",
       "base_url": "https://oai.aihorde.net/v1",
@@ -199,6 +217,24 @@
       "category": "renewable",
       "rate_limit": "No per-minute limit published; standard route (providers measured at 60 tok/s or more)",
       "daily_limit": "No daily limit published",
+      "parsed_limits": {
+        "rpm": 5,
+        "tpm": 30000,
+        "rpd": 100,
+        "concurrent": 5,
+        "is_estimated": true
+      }
+    },
+    {
+      "slug": "supertoken",
+      "name": "SuperToken",
+      "base_url": "https://std.ai.id/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "no",
+      "category": "renewable",
+      "rate_limit": "Not published for free models",
+      "daily_limit": "Shared-key free tier: daily quota shared by all users, reset at 00:00 UTC (amount not published)",
       "parsed_limits": {
         "rpm": 5,
         "tpm": 30000,
@@ -295,6 +331,24 @@
         "rpd": 100,
         "concurrent": 5,
         "is_estimated": true
+      }
+    },
+    {
+      "slug": "tensornet-app",
+      "name": "TensorNet App",
+      "base_url": "https://api.tensornet.app/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "no",
+      "category": "renewable",
+      "rate_limit": "6 requests/minute, 2 concurrent per person",
+      "daily_limit": "200 requests/day per person (3,000/day shared by all users), resets at 00:00 UTC",
+      "parsed_limits": {
+        "rpm": 6,
+        "tpm": 30000,
+        "rpd": 200,
+        "concurrent": 2,
+        "is_estimated": false
       }
     },
     {
@@ -2048,6 +2102,60 @@
       "litellm_matched_key": null
     },
     {
+      "worker_uid": "flopmesh::qwen/qwen3-14b",
+      "key": "qwen3-14b",
+      "model_id": "qwen/qwen3-14b",
+      "model_name": "Qwen3 14B",
+      "provider_slug": "flopmesh",
+      "context_window": 40960,
+      "max_output_tokens": 40960,
+      "capabilities": {
+        "vision": false,
+        "function_calling": false,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/qwen3-14b"
+    },
+    {
+      "worker_uid": "flopmesh::qwen/qwen2.5-14b-instruct",
+      "key": "qwen2.5-14b",
+      "model_id": "qwen/qwen2.5-14b-instruct",
+      "model_name": "Qwen2.5 14B Instruct",
+      "provider_slug": "flopmesh",
+      "context_window": 32768,
+      "max_output_tokens": 32768,
+      "capabilities": {
+        "vision": false,
+        "function_calling": false,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "together_ai/Qwen/Qwen2.5-14B-Instruct"
+    },
+    {
       "worker_uid": "ai-horde::koboldcpp/Llama-3.2-1B-Instruct",
       "key": "llama-3.2-1b",
       "model_id": "koboldcpp/Llama-3.2-1B-Instruct",
@@ -2073,6 +2181,33 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "together_ai/meta-llama/Llama-3.2-1B-Instruct"
+    },
+    {
+      "worker_uid": "flopmesh::qwen/qwen3-32b-fp8",
+      "key": "qwen3-32b-fp8",
+      "model_id": "qwen/qwen3-32b-fp8",
+      "model_name": "Qwen3 32B FP8",
+      "provider_slug": "flopmesh",
+      "context_window": 16384,
+      "max_output_tokens": 16384,
+      "capabilities": {
+        "vision": false,
+        "function_calling": false,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/qwen3-32b"
     },
     {
       "worker_uid": "ai-horde::koboldcpp/L3-8B-Stheno-v3.2",
@@ -2235,6 +2370,33 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    },
+    {
+      "worker_uid": "supertoken::st/zai-org/GLM-5.3-Flash:FREE",
+      "key": "glm-5.3-flash",
+      "model_id": "st/zai-org/GLM-5.3-Flash:FREE",
+      "model_name": "GLM 5.3 Flash FREE",
+      "provider_slug": "supertoken",
+      "context_window": 1048575,
+      "max_output_tokens": 128000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "together_ai/zai-org/GLM-5.3-Flash"
     },
     {
       "worker_uid": "inferaft::deepseek-v4.1-flash",
@@ -2534,6 +2696,60 @@
       "litellm_matched_key": "together_ai/Qwen/Qwen3.8-Flash"
     },
     {
+      "worker_uid": "supertoken::st/deepseek-v4.1-flash-free",
+      "key": "deepseek-v4.1-flash",
+      "model_id": "st/deepseek-v4.1-flash-free",
+      "model_name": "DeepSeek V4.1 Flash Free",
+      "provider_slug": "supertoken",
+      "context_window": 1000000,
+      "max_output_tokens": 32000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "opencode/deepseek-v4.1-flash-free"
+    },
+    {
+      "worker_uid": "supertoken::st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
+      "key": "deepseek-v4-flash-0731",
+      "model_id": "st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
+      "model_name": "DeepSeek V4 Flash 0731 FREE",
+      "provider_slug": "supertoken",
+      "context_window": 1000000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
       "worker_uid": "inferbase::qwen3-6-27b",
       "key": "qwen3.6-27b",
       "model_id": "qwen3-6-27b",
@@ -2750,6 +2966,33 @@
       "litellm_matched_key": "nvidia_nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
     },
     {
+      "worker_uid": "supertoken::st/MiniMaxAI/MiniMax-M2.7:FREE",
+      "key": "minimax-m2.7",
+      "model_id": "st/MiniMaxAI/MiniMax-M2.7:FREE",
+      "model_name": "MiniMax M2.7 FREE",
+      "provider_slug": "supertoken",
+      "context_window": 204800,
+      "max_output_tokens": 131072,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "groq/minimaxai/minimax-m2.7"
+    },
+    {
       "worker_uid": "runcrate::openai/gpt-oss-120b",
       "key": "gpt-oss-120b",
       "model_id": "openai/gpt-oss-120b",
@@ -2858,6 +3101,33 @@
       "litellm_matched_key": null
     },
     {
+      "worker_uid": "tensornet-app::qwen/qwen3-14b",
+      "key": "qwen3-14b",
+      "model_id": "qwen/qwen3-14b",
+      "model_name": "Qwen3 14B",
+      "provider_slug": "tensornet-app",
+      "context_window": 40960,
+      "max_output_tokens": 40960,
+      "capabilities": {
+        "vision": false,
+        "function_calling": false,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/qwen3-14b"
+    },
+    {
       "worker_uid": "inola::decider-mini",
       "key": "inola-decider-mini",
       "model_id": "decider-mini",
@@ -2883,6 +3153,33 @@
       ],
       "match_tier": "T3_FALLBACK",
       "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "supertoken::st/auto",
+      "key": "super-auto-limited",
+      "model_id": "st/auto",
+      "model_name": "Super Auto - Limited",
+      "provider_slug": "supertoken",
+      "context_window": 32768,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "fireworks_ai/accounts/fireworks/routers/auto"
     },
     {
       "worker_uid": "freeinference::deepseek-v4-flash",
