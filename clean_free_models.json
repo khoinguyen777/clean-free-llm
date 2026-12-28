@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-27T12:46:46.255Z",
-  "source_updated_at": "2026-12-27T12:39:52+01:00",
-  "total_providers": 48,
-  "total_models": 247,
+  "synced_at": "2026-12-28T05:08:04.067Z",
+  "source_updated_at": "2026-12-27T12:44:00+01:00",
+  "total_providers": 46,
+  "total_models": 243,
   "match_stats": {
-    "T1_EXACT": 58,
-    "T2_FUZZY": 93,
-    "T3_FALLBACK": 96
+    "T1_EXACT": 57,
+    "T2_FUZZY": 91,
+    "T3_FALLBACK": 95
   },
   "providers": [
     {
@@ -259,24 +259,6 @@
         "rpd": 100,
         "concurrent": 5,
         "is_estimated": true
-      }
-    },
-    {
-      "slug": "inferbase",
-      "name": "Inferbase",
-      "base_url": "https://api.inferbase.ai/v1",
-      "required_params": [],
-      "verified": true,
-      "signup": "no",
-      "category": "renewable",
-      "rate_limit": "100 managed requests per day",
-      "daily_limit": "$0.50 of managed model usage per day; 5,000 requests per month",
-      "parsed_limits": {
-        "rpm": 15,
-        "tpm": 30000,
-        "rpd": 100,
-        "concurrent": 5,
-        "is_estimated": false
       }
     },
     {
@@ -604,6 +586,24 @@
       }
     },
     {
+      "slug": "inpherio",
+      "name": "Inpherio",
+      "base_url": "https://inpherio.co.uk/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "registration",
+      "category": "renewable",
+      "rate_limit": "Up to 20 calls/hour per model (each model shows its own limit); one free request at a time",
+      "daily_limit": "25 free calls a day in total",
+      "parsed_limits": {
+        "rpm": 1,
+        "tpm": 30000,
+        "rpd": 480,
+        "concurrent": 1,
+        "is_estimated": false
+      }
+    },
+    {
       "slug": "zro",
       "name": "Zro (MoonMath)",
       "base_url": "https://zro.moonmath.ai/v1",
@@ -622,24 +622,6 @@
       }
     },
     {
-      "slug": "inpherio",
-      "name": "Inpherio",
-      "base_url": "https://inpherio.co.uk/v1",
-      "required_params": [],
-      "verified": true,
-      "signup": "registration",
-      "category": "renewable",
-      "rate_limit": "Up to 50 calls/hour per model (each model has its own limit); one free request at a time",
-      "daily_limit": "Up to 100 free calls/day across all free models",
-      "parsed_limits": {
-        "rpm": 1,
-        "tpm": 30000,
-        "rpd": 1200,
-        "concurrent": 1,
-        "is_estimated": false
-      }
-    },
-    {
       "slug": "aethercomputee",
       "name": "AetherComputee",
       "base_url": "https://api.aethercomputee.com/v1",
@@ -655,24 +637,6 @@
         "rpd": 1000,
         "concurrent": 5,
         "is_estimated": false
-      }
-    },
-    {
-      "slug": "cheapllm",
-      "name": "CheapLLM",
-      "base_url": "https://cheapllm.shop/v1",
-      "required_params": [],
-      "verified": true,
-      "signup": "registration",
-      "category": "renewable",
-      "rate_limit": "No per-key RPM/TPM cap; one request at a time per account",
-      "daily_limit": "See provider",
-      "parsed_limits": {
-        "rpm": 5,
-        "tpm": 30000,
-        "rpd": 100,
-        "concurrent": 1,
-        "is_estimated": true
       }
     },
     {
@@ -2660,33 +2624,6 @@
       "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash"
     },
     {
-      "worker_uid": "inferbase::deepseek-v4-flash",
-      "key": "deepseek-v4-flash",
-      "model_id": "deepseek-v4-flash",
-      "model_name": "DeepSeek V4 Flash",
-      "provider_slug": "inferbase",
-      "context_window": 1000000,
-      "max_output_tokens": 393216,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": true,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T1_EXACT",
-      "litellm_matched_key": "deepseek-v4-flash"
-    },
-    {
       "worker_uid": "openrouter::nvidia/nemotron-3-ultra-550b-a55b:free",
       "key": "nvidia-nemotron-3-ultra",
       "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -3065,33 +3002,6 @@
       "litellm_matched_key": "together_ai/moonshotai/Kimi-K2.6"
     },
     {
-      "worker_uid": "inferbase::qwen3-6-27b",
-      "key": "qwen3.6-27b",
-      "model_id": "qwen3-6-27b",
-      "model_name": "Qwen3.6 27B",
-      "provider_slug": "inferbase",
-      "context_window": 262144,
-      "max_output_tokens": 262144,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "libertai/qwen3.6-27b"
-    },
-    {
       "worker_uid": "clod::clod/qwen3p5-9b",
       "key": "qwen3.5-9b",
       "model_id": "clod/qwen3p5-9b",
@@ -3259,33 +3169,6 @@
       "model_id": "clod/gemma-4-31b-it",
       "model_name": "Gemma 4 31B IT",
       "provider_slug": "clod",
-      "context_window": 256000,
-      "max_output_tokens": 32768,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "gemini/gemma-4-31b-it"
-    },
-    {
-      "worker_uid": "inferbase::google-gemma-4-31b-it",
-      "key": "gemma-4-31b",
-      "model_id": "google-gemma-4-31b-it",
-      "model_name": "Gemma 4 31B IT",
-      "provider_slug": "inferbase",
       "context_window": 256000,
       "max_output_tokens": 32768,
       "capabilities": {
@@ -3522,33 +3405,6 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "together_ai/arcee-ai/trinity-mini"
-    },
-    {
-      "worker_uid": "inferbase::openai-gpt-oss-120b",
-      "key": "gpt-oss-120b",
-      "model_id": "openai-gpt-oss-120b",
-      "model_name": "GPT-OSS 120B",
-      "provider_slug": "inferbase",
-      "context_window": 128000,
-      "max_output_tokens": 8192,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
     },
     {
       "worker_uid": "tensornet-app::qwen/qwen3-14b",
@@ -4928,33 +4784,6 @@
       "litellm_matched_key": null
     },
     {
-      "worker_uid": "zro::deepseek-v4.1-flash",
-      "key": "deepseek-v4.1-flash",
-      "model_id": "deepseek-v4.1-flash",
-      "model_name": "DeepSeek V4.1 Flash",
-      "provider_slug": "zro",
-      "context_window": 1000000,
-      "max_output_tokens": 1000000,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash"
-    },
-    {
       "worker_uid": "bazaarlink::qwen/qwen3.7-flash:free",
       "key": "qwen3.7-flash",
       "model_id": "qwen/qwen3.7-flash:free",
@@ -5360,6 +5189,33 @@
       "litellm_matched_key": null
     },
     {
+      "worker_uid": "zro::deepseek-v4.1-flash",
+      "key": "deepseek-v4.1-flash",
+      "model_id": "deepseek-v4.1-flash",
+      "model_name": "DeepSeek V4.1 Flash",
+      "provider_slug": "zro",
+      "context_window": 256000,
+      "max_output_tokens": 256000,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash"
+    },
+    {
       "worker_uid": "aethercomputee::deepseek-v4.1-flash",
       "key": "deepseek-v4.1-flash",
       "model_id": "deepseek-v4.1-flash",
@@ -5549,33 +5405,6 @@
       "litellm_matched_key": "zai/glm-4.7-flash"
     },
     {
-      "worker_uid": "cheapllm::deepseek-v4.1-flash-1017",
-      "key": "deepseek-v4.1-flash-1017",
-      "model_id": "deepseek-v4.1-flash-1017",
-      "model_name": "DeepSeek V4.1 Flash 1017",
-      "provider_slug": "cheapllm",
-      "context_window": 131072,
-      "max_output_tokens": 131072,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "mistral/deepseek-v4-1-flash-1017"
-    },
-    {
       "worker_uid": "inpherio::gemma4:e4b",
       "key": "gemma4-e4b",
       "model_id": "gemma4:e4b",
@@ -5628,6 +5457,33 @@
       ],
       "match_tier": "T3_FALLBACK",
       "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "meganova::zai-org/GLM-4.7-Flash",
+      "key": "glm-4.7-flash",
+      "model_id": "zai-org/GLM-4.7-Flash",
+      "model_name": "GLM 4.7 Flash (needs a $1 deposit)",
+      "provider_slug": "meganova",
+      "context_window": 131000,
+      "max_output_tokens": 131000,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "cloudflare/@cf/zai-org/glm-4.7-flash"
     },
     {
       "worker_uid": "vercel-ai-gateway::meta/llama-3.3-70b",
@@ -5795,7 +5651,7 @@
       "worker_uid": "meganova::meganova-ai/manta-pro-1.0",
       "key": "manta-pro-1.0",
       "model_id": "meganova-ai/manta-pro-1.0",
-      "model_name": "Manta Pro 1.0",
+      "model_name": "Manta Pro 1.0 (needs a $1 deposit)",
       "provider_slug": "meganova",
       "context_window": 65000,
       "max_output_tokens": 8192,
@@ -5957,7 +5813,7 @@
       "worker_uid": "meganova::meganova-ai/manta-flash-1.0",
       "key": "manta-flash-1.0",
       "model_id": "meganova-ai/manta-flash-1.0",
-      "model_name": "Manta Flash 1.0",
+      "model_name": "Manta Flash 1.0 (needs a $1 deposit)",
       "provider_slug": "meganova",
       "context_window": 16000,
       "max_output_tokens": 4000,
