@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-31T23:14:04.344Z",
-  "source_updated_at": "2026-12-30T08:51:06+01:00",
+  "synced_at": "2027-01-01T05:44:27.499Z",
+  "source_updated_at": "2027-01-01T01:09:36+01:00",
   "total_providers": 46,
-  "total_models": 243,
+  "total_models": 241,
   "match_stats": {
     "T1_EXACT": 57,
-    "T2_FUZZY": 91,
-    "T3_FALLBACK": 95
+    "T2_FUZZY": 82,
+    "T3_FALLBACK": 102
   },
   "providers": [
     {
@@ -226,42 +226,6 @@
       }
     },
     {
-      "slug": "supertoken",
-      "name": "SuperToken",
-      "base_url": "https://std.ai.id/v1",
-      "required_params": [],
-      "verified": true,
-      "signup": "no",
-      "category": "renewable",
-      "rate_limit": "Not published; HTTP 429 when a free model is busy or used up",
-      "daily_limit": "Shared key: 200M tokens per day for all users together, reset at 00:00 UTC",
-      "parsed_limits": {
-        "rpm": 5,
-        "tpm": 30000,
-        "rpd": 100,
-        "concurrent": 5,
-        "is_estimated": true
-      }
-    },
-    {
-      "slug": "inferaft",
-      "name": "Inferaft",
-      "base_url": "https://inferaft.com/v1",
-      "required_params": [],
-      "verified": true,
-      "signup": "no",
-      "category": "renewable",
-      "rate_limit": "2 requests at a time on the free daily tokens (up to 64 on a plan or credits)",
-      "daily_limit": "Up to 10,000,000 tokens per day on DeepSeek V4.1 Flash through January 8, 2027 (max 4,000,000 per 5 hours)",
-      "parsed_limits": {
-        "rpm": 5,
-        "tpm": 30000,
-        "rpd": 100,
-        "concurrent": 5,
-        "is_estimated": true
-      }
-    },
-    {
       "slug": "orcarouter",
       "name": "OrcaRouter",
       "base_url": "https://api.orcarouter.ai/v1",
@@ -298,24 +262,6 @@
       }
     },
     {
-      "slug": "runcrate",
-      "name": "Runcrate (free inference)",
-      "base_url": "https://api.runcrate.ai/v1",
-      "required_params": [],
-      "verified": true,
-      "signup": "no",
-      "category": "renewable",
-      "rate_limit": "See provider",
-      "daily_limit": "See provider",
-      "parsed_limits": {
-        "rpm": 5,
-        "tpm": 30000,
-        "rpd": 100,
-        "concurrent": 5,
-        "is_estimated": true
-      }
-    },
-    {
       "slug": "clod",
       "name": "CLoD",
       "base_url": "https://api.clod.io/v1",
@@ -330,6 +276,24 @@
         "tpm": 30000,
         "rpd": 100,
         "concurrent": 5,
+        "is_estimated": true
+      }
+    },
+    {
+      "slug": "nexroute",
+      "name": "NexRoute",
+      "base_url": "https://nexroute.run/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "no",
+      "category": "renewable",
+      "rate_limit": "1 request per second per key, one request at a time",
+      "daily_limit": "20 requests and 10,000 tokens per account (60 requests and 30,000 tokens with Telegram linked), reset at 00:00 UTC",
+      "parsed_limits": {
+        "rpm": 5,
+        "tpm": 30000,
+        "rpd": 100,
+        "concurrent": 1,
         "is_estimated": true
       }
     },
@@ -478,6 +442,24 @@
       }
     },
     {
+      "slug": "tokenrouter",
+      "name": "TokenRouter",
+      "base_url": "https://api.tokenrouter.com/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "registration",
+      "category": "permanent",
+      "rate_limit": "Not published; can vary by account",
+      "daily_limit": "Not published",
+      "parsed_limits": {
+        "rpm": 5,
+        "tpm": 30000,
+        "rpd": 100,
+        "concurrent": 5,
+        "is_estimated": true
+      }
+    },
+    {
       "slug": "bazaarlink",
       "name": "BazaarLink",
       "base_url": "https://api.bazaarlink.ai/v1",
@@ -565,6 +547,24 @@
         "rpd": 100,
         "concurrent": 5,
         "is_estimated": false
+      }
+    },
+    {
+      "slug": "lg-exaone",
+      "name": "LG EXAONE",
+      "base_url": "https://api.exaone.ai/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "registration",
+      "category": "renewable",
+      "rate_limit": "Not published: each answer gives your limits in its headers",
+      "daily_limit": "Not published; higher if you let LG use your data for training",
+      "parsed_limits": {
+        "rpm": 5,
+        "tpm": 30000,
+        "rpd": 100,
+        "concurrent": 5,
+        "is_estimated": true
       }
     },
     {
@@ -1191,33 +1191,6 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "kyma/nemotron-3.5-super-vl"
-    },
-    {
-      "worker_uid": "kilo-gateway::nvidia/nemotron-3-ultra-550b-a55b:free",
-      "key": "nemotron-3-ultra-550b",
-      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "model_name": "Nemotron 3 Ultra 550B A55B",
-      "provider_slug": "kilo-gateway",
-      "context_window": 1000000,
-      "max_output_tokens": 512288,
-      "capabilities": {
-        "vision": false,
-        "function_calling": false,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "together_ai/nvidia/nemotron-3-ultra-550b-a55b"
     },
     {
       "worker_uid": "kilo-gateway::scaledown/toolcall:free",
@@ -2435,114 +2408,6 @@
       "litellm_matched_key": "together_ai/tencent/Hy4"
     },
     {
-      "worker_uid": "supertoken::supertoken/deepseek-v4.1-flash",
-      "key": "deepseek-v4.1-flash",
-      "model_id": "supertoken/deepseek-v4.1-flash",
-      "model_name": "DeepSeek V4.1 Flash (shared key)",
-      "provider_slug": "supertoken",
-      "context_window": 1048576,
-      "max_output_tokens": 1048576,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash"
-    },
-    {
-      "worker_uid": "supertoken::supertoken/DeepSeek-V4-Flash-0731",
-      "key": "deepseek-v4-flash-0731",
-      "model_id": "supertoken/DeepSeek-V4-Flash-0731",
-      "model_name": "DeepSeek V4 Flash 0731 (shared key)",
-      "provider_slug": "supertoken",
-      "context_window": 1048576,
-      "max_output_tokens": 1048576,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": true,
-        "reasoning": false,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V4-Flash-0731"
-    },
-    {
-      "worker_uid": "supertoken::st/zai-org/GLM-5.3-Flash:FREE",
-      "key": "glm-5.3-flash",
-      "model_id": "st/zai-org/GLM-5.3-Flash:FREE",
-      "model_name": "GLM 5.3 Flash FREE",
-      "provider_slug": "supertoken",
-      "context_window": 1048575,
-      "max_output_tokens": 128000,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": true,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "together_ai/zai-org/GLM-5.3-Flash"
-    },
-    {
-      "worker_uid": "supertoken::supertoken/GLM-5.3-Flash",
-      "key": "glm-5.3-flash",
-      "model_id": "supertoken/GLM-5.3-Flash",
-      "model_name": "GLM 5.3 Flash (shared key)",
-      "provider_slug": "supertoken",
-      "context_window": 1048575,
-      "max_output_tokens": 128000,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": true,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "together_ai/zai-org/GLM-5.3-Flash"
-    },
-    {
       "worker_uid": "edgeone-makers::@makers/deepseek-flash",
       "key": "deepseek-flash",
       "model_id": "@makers/deepseek-flash",
@@ -2595,33 +2460,6 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "deepseek/deepseek-v4-pro"
-    },
-    {
-      "worker_uid": "inferaft::deepseek-v4.1-flash",
-      "key": "deepseek-v4.1-flash",
-      "model_id": "deepseek-v4.1-flash",
-      "model_name": "DeepSeek V4.1 Flash",
-      "provider_slug": "inferaft",
-      "context_window": 1000000,
-      "max_output_tokens": 1000000,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash"
     },
     {
       "worker_uid": "openrouter::nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -2838,87 +2676,6 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "together_ai/nvidia/nemotron-3-ultra-550b-a55b"
-    },
-    {
-      "worker_uid": "runcrate::Qwen/Qwen3.8-Flash",
-      "key": "qwen3.8-flash",
-      "model_id": "Qwen/Qwen3.8-Flash",
-      "model_name": "Qwen3.8 Flash",
-      "provider_slug": "runcrate",
-      "context_window": 1000000,
-      "max_output_tokens": 1000000,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "together_ai/Qwen/Qwen3.8-Flash"
-    },
-    {
-      "worker_uid": "supertoken::st/deepseek-v4.1-flash-free",
-      "key": "deepseek-v4.1-flash",
-      "model_id": "st/deepseek-v4.1-flash-free",
-      "model_name": "DeepSeek V4.1 Flash Free",
-      "provider_slug": "supertoken",
-      "context_window": 1000000,
-      "max_output_tokens": 32000,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": true
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "opencode/deepseek-v4.1-flash-free"
-    },
-    {
-      "worker_uid": "supertoken::st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
-      "key": "deepseek-v4-flash-0731",
-      "model_id": "st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
-      "model_name": "DeepSeek V4 Flash 0731 FREE",
-      "provider_slug": "supertoken",
-      "context_window": 1000000,
-      "max_output_tokens": 8192,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
     },
     {
       "worker_uid": "edgeone-makers::@makers/hy4-flash",
@@ -3218,65 +2975,11 @@
       "litellm_matched_key": "nvidia_nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
     },
     {
-      "worker_uid": "supertoken::st/MiniMaxAI/MiniMax-M2.7:FREE",
-      "key": "minimax-m2.7",
-      "model_id": "st/MiniMaxAI/MiniMax-M2.7:FREE",
-      "model_name": "MiniMax M2.7 FREE",
-      "provider_slug": "supertoken",
-      "context_window": 204800,
-      "max_output_tokens": 131072,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "groq/minimaxai/minimax-m2.7"
-    },
-    {
       "worker_uid": "edgeone-makers::@makers/minimax-m2.7",
       "key": "minimax-m2.7",
       "model_id": "@makers/minimax-m2.7",
       "model_name": "MiniMax M2.7",
       "provider_slug": "edgeone-makers",
-      "context_window": 196608,
-      "max_output_tokens": 131072,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "groq/minimaxai/minimax-m2.7"
-    },
-    {
-      "worker_uid": "supertoken::supertoken/MiniMax-M2.7",
-      "key": "minimax-m2.7",
-      "model_id": "supertoken/MiniMax-M2.7",
-      "model_name": "MiniMax M2.7 (shared key)",
-      "provider_slug": "supertoken",
       "context_window": 196608,
       "max_output_tokens": 131072,
       "capabilities": {
@@ -3326,19 +3029,19 @@
       "litellm_matched_key": "tencent/hy3"
     },
     {
-      "worker_uid": "runcrate::openai/gpt-oss-120b",
-      "key": "gpt-oss-120b",
-      "model_id": "openai/gpt-oss-120b",
-      "model_name": "gpt-oss 120B",
-      "provider_slug": "runcrate",
-      "context_window": 131072,
-      "max_output_tokens": 32768,
+      "worker_uid": "nexroute::granite-4.0-h-micro",
+      "key": "granite-4.0-h-micro",
+      "model_id": "granite-4.0-h-micro",
+      "model_name": "Granite 4.0 H Micro",
+      "provider_slug": "nexroute",
+      "context_window": 131000,
+      "max_output_tokens": 131000,
       "capabilities": {
         "vision": false,
         "function_calling": true,
         "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": true
+        "reasoning": false,
+        "structured_output": false
       },
       "supported_openai_params": [
         "messages",
@@ -3350,7 +3053,7 @@
         "stop"
       ],
       "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/gpt-oss-120b"
+      "litellm_matched_key": "cloudflare/@cf/ibm-granite/granite-4.0-h-micro"
     },
     {
       "worker_uid": "requesty::nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -3461,19 +3164,19 @@
       "litellm_matched_key": null
     },
     {
-      "worker_uid": "supertoken::st/auto",
-      "key": "super-auto-limited",
-      "model_id": "st/auto",
-      "model_name": "Super Auto - Limited",
-      "provider_slug": "supertoken",
+      "worker_uid": "inola::resolver-mini",
+      "key": "inola-resolver",
+      "model_id": "resolver-mini",
+      "model_name": "Inola Resolver",
+      "provider_slug": "inola",
       "context_window": 32768,
       "max_output_tokens": 8192,
       "capabilities": {
         "vision": false,
         "function_calling": true,
         "parallel_function_calling": false,
-        "reasoning": true,
-        "structured_output": true
+        "reasoning": false,
+        "structured_output": false
       },
       "supported_openai_params": [
         "messages",
@@ -3484,8 +3187,35 @@
         "stream",
         "stop"
       ],
-      "match_tier": "T2_FUZZY",
-      "litellm_matched_key": "fireworks_ai/accounts/fireworks/routers/auto"
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "inola::cordon-mini",
+      "key": "inola-cordon-mini",
+      "model_id": "cordon-mini",
+      "model_name": "Inola Cordon Mini",
+      "provider_slug": "inola",
+      "context_window": 32768,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
     },
     {
       "worker_uid": "freeinference::deepseek-v4-flash",
@@ -3866,6 +3596,60 @@
       "litellm_matched_key": null
     },
     {
+      "worker_uid": "tokenrouter::deepseek/deepseek-v4.1-flash-1214-free",
+      "key": "deepseek-v4.1-flash-1214",
+      "model_id": "deepseek/deepseek-v4.1-flash-1214-free",
+      "model_name": "DeepSeek V4.1 Flash 1214 (free)",
+      "provider_slug": "tokenrouter",
+      "context_window": 32768,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "tokenrouter::nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "key": "nemotron-3-nano-omni-30b",
+      "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "model_name": "Nemotron 3 Nano Omni 30B (free)",
+      "provider_slug": "tokenrouter",
+      "context_window": 32768,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": true,
+        "function_calling": false,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "nvidia_nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    },
+    {
       "worker_uid": "bazaarlink::deepseek/deepseek-flash-free:free",
       "key": "deepseek-flash",
       "model_id": "deepseek/deepseek-flash-free:free",
@@ -4136,33 +3920,6 @@
       "litellm_matched_key": null
     },
     {
-      "worker_uid": "aihubmix::coding-glm-5.4-free",
-      "key": "coding-glm-5.4",
-      "model_id": "coding-glm-5.4-free",
-      "model_name": "Coding GLM 5.4 (free)",
-      "provider_slug": "aihubmix",
-      "context_window": 1000000,
-      "max_output_tokens": 8192,
-      "capabilities": {
-        "vision": true,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
-    },
-    {
       "worker_uid": "aihubmix::intellect-4-free",
       "key": "intellect-4",
       "model_id": "intellect-4-free",
@@ -4269,6 +4026,33 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "opencode/nemotron-3.5-lightning-free"
+    },
+    {
+      "worker_uid": "aihubmix::coding-glm-5.2-free",
+      "key": "coding-glm-5.2",
+      "model_id": "coding-glm-5.2-free",
+      "model_name": "Coding GLM 5.2 (free)",
+      "provider_slug": "aihubmix",
+      "context_window": 1000000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
     },
     {
       "worker_uid": "heli::z-ai/glm-5.3:free",
@@ -4442,6 +4226,33 @@
       "max_output_tokens": 8192,
       "capabilities": {
         "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "lg-exaone::k-exaone",
+      "key": "k-exaone-2.5",
+      "model_id": "k-exaone",
+      "model_name": "K-EXAONE 2.5",
+      "provider_slug": "lg-exaone",
+      "context_window": 1000000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
         "function_calling": true,
         "parallel_function_calling": false,
         "reasoning": false,
@@ -4865,6 +4676,141 @@
       "litellm_matched_key": null
     },
     {
+      "worker_uid": "aihubmix::flint-v1.1-free",
+      "key": "recursive-flint-v1.1",
+      "model_id": "flint-v1.1-free",
+      "model_name": "Recursive Flint v1.1 (free)",
+      "provider_slug": "aihubmix",
+      "context_window": 262000,
+      "max_output_tokens": 262000,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "opencode/flint-v1.1-free"
+    },
+    {
+      "worker_uid": "aihubmix::agents-a1-free",
+      "key": "agents-a1",
+      "model_id": "agents-a1-free",
+      "model_name": "Agents A1 (free)",
+      "provider_slug": "aihubmix",
+      "context_window": 262000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "aihubmix::intern-s2-free",
+      "key": "intern-s2",
+      "model_id": "intern-s2-free",
+      "model_name": "Intern S2 (free)",
+      "provider_slug": "aihubmix",
+      "context_window": 262000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "aihubmix::nemotron-3-nano-omni-30b-a3b-reasoning-free",
+      "key": "nemotron-3-nano-omni-30b",
+      "model_id": "nemotron-3-nano-omni-30b-a3b-reasoning-free",
+      "model_name": "Nemotron 3 Nano Omni 30B A3B (free)",
+      "provider_slug": "aihubmix",
+      "context_window": 262000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "aihubmix::gemma-4-26b-a4b-it-free",
+      "key": "gemma-4-26b",
+      "model_id": "gemma-4-26b-a4b-it-free",
+      "model_name": "Gemma 4 26B A4B IT (free)",
+      "provider_slug": "aihubmix",
+      "context_window": 262000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
       "worker_uid": "heli::google/gemma-4-31b-it:free",
       "key": "gemma-4-31b",
       "model_id": "google/gemma-4-31b-it:free",
@@ -5054,6 +5000,33 @@
       "litellm_matched_key": null
     },
     {
+      "worker_uid": "aihubmix::north-mini-code-free",
+      "key": "north-mini-code",
+      "model_id": "north-mini-code-free",
+      "model_name": "North Mini Code (free)",
+      "provider_slug": "aihubmix",
+      "context_window": 256000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
       "worker_uid": "heli::nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "key": "nemotron-3-nano-omni",
       "model_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -5085,33 +5058,6 @@
       "key": "qwen4-35b-abliterated",
       "model_id": "qwen4-35b-a3b-abliterated:free",
       "model_name": "Qwen4 35B A3B Abliterated (free)",
-      "provider_slug": "uncensoredlabs",
-      "context_window": 256000,
-      "max_output_tokens": 8192,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
-    },
-    {
-      "worker_uid": "uncensoredlabs::mistral-5-nano-abliterated:free",
-      "key": "mistral-5-nano-abliterated",
-      "model_id": "mistral-5-nano-abliterated:free",
-      "model_name": "Mistral 5 Nano Abliterated (free)",
       "provider_slug": "uncensoredlabs",
       "context_window": 256000,
       "max_output_tokens": 8192,
@@ -5484,6 +5430,33 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "cloudflare/@cf/zai-org/glm-4.7-flash"
+    },
+    {
+      "worker_uid": "uncensoredlabs::mistral-5-nano-abliterated:free",
+      "key": "mistral-5-nano-abliterated",
+      "model_id": "mistral-5-nano-abliterated:free",
+      "model_name": "Mistral 5 Nano Abliterated (free)",
+      "provider_slug": "uncensoredlabs",
+      "context_window": 131000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
     },
     {
       "worker_uid": "vercel-ai-gateway::meta/llama-3.3-70b",
@@ -6105,33 +6078,6 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
-    },
-    {
-      "worker_uid": "poixe-aipoixe-ai::claude-3-5-haiku-20241022:free",
-      "key": "claude-3.5-haiku",
-      "model_id": "claude-3-5-haiku-20241022:free",
-      "model_name": "Claude 3.5 Haiku",
-      "provider_slug": "poixe-aipoixe-ai",
-      "context_window": 4000,
-      "max_output_tokens": 1000,
-      "capabilities": {
-        "vision": false,
-        "function_calling": true,
-        "parallel_function_calling": false,
-        "reasoning": false,
-        "structured_output": false
-      },
-      "supported_openai_params": [
-        "messages",
-        "model",
-        "temperature",
-        "top_p",
-        "max_tokens",
-        "stream",
-        "stop"
-      ],
-      "match_tier": "T3_FALLBACK",
-      "litellm_matched_key": null
     },
     {
       "worker_uid": "nvidia-nim::z-ai/glm-5.3-flash",
