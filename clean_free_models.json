@@ -1,12 +1,12 @@
 {
-  "synced_at": "2027-01-01T23:19:59.997Z",
-  "source_updated_at": "2027-01-01T01:09:36+01:00",
-  "total_providers": 46,
-  "total_models": 241,
+  "synced_at": "2027-01-02T05:11:07.595Z",
+  "source_updated_at": "2027-01-01T23:46:10+01:00",
+  "total_providers": 47,
+  "total_models": 254,
   "match_stats": {
-    "T1_EXACT": 57,
-    "T2_FUZZY": 82,
-    "T3_FALLBACK": 102
+    "T1_EXACT": 58,
+    "T2_FUZZY": 91,
+    "T3_FALLBACK": 105
   },
   "providers": [
     {
@@ -165,6 +165,24 @@
       "daily_limit": "Not published",
       "parsed_limits": {
         "rpm": 30,
+        "tpm": 30000,
+        "rpd": 500,
+        "concurrent": 4,
+        "is_estimated": false
+      }
+    },
+    {
+      "slug": "ai-api",
+      "name": "AI API",
+      "base_url": "https://aiapi.network/v1",
+      "required_params": [],
+      "verified": true,
+      "signup": "no",
+      "category": "renewable",
+      "rate_limit": "20 requests per minute, 4 concurrent requests per account",
+      "daily_limit": "Daily budget shared by all accounts; when used up, free requests are refused until 00:00 UTC",
+      "parsed_limits": {
+        "rpm": 20,
         "tpm": 30000,
         "rpd": 500,
         "concurrent": 4,
@@ -2273,6 +2291,33 @@
       "litellm_matched_key": "command-a-translate-08-2025"
     },
     {
+      "worker_uid": "ai-api::deepseek-v4.1-flash-1214:free",
+      "key": "deepseek-v4.1-flash-1214",
+      "model_id": "deepseek-v4.1-flash-1214:free",
+      "model_name": "DeepSeek V4.1 Flash 1214",
+      "provider_slug": "ai-api",
+      "context_window": 1050000,
+      "max_output_tokens": 1048576,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    },
+    {
       "worker_uid": "openrouter::particle-ai/particle-1:free",
       "key": "particle-1",
       "model_id": "particle-ai/particle-1:free",
@@ -2406,6 +2451,33 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "together_ai/tencent/Hy4"
+    },
+    {
+      "worker_uid": "ai-api::gemini-3-5-flash-lite:free",
+      "key": "gemini-3.5-flash-lite",
+      "model_id": "gemini-3-5-flash-lite:free",
+      "model_name": "Gemini 3.5 Flash Lite",
+      "provider_slug": "ai-api",
+      "context_window": 1000000,
+      "max_output_tokens": 65536,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "gemini/gemini-3.5-flash-lite"
     },
     {
       "worker_uid": "edgeone-makers::@makers/deepseek-flash",
@@ -2759,6 +2831,33 @@
       "litellm_matched_key": "together_ai/moonshotai/Kimi-K2.6"
     },
     {
+      "worker_uid": "ai-api::gemma-4-31b-it:free",
+      "key": "gemma-4-31b",
+      "model_id": "gemma-4-31b-it:free",
+      "model_name": "Gemma 4 31B IT",
+      "provider_slug": "ai-api",
+      "context_window": 262000,
+      "max_output_tokens": 32768,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "gemini/gemma-4-31b-it"
+    },
+    {
       "worker_uid": "clod::clod/qwen3p5-9b",
       "key": "qwen3.5-9b",
       "model_id": "clod/qwen3p5-9b",
@@ -2921,6 +3020,87 @@
       "litellm_matched_key": "gemini/gemma-4-31b-it"
     },
     {
+      "worker_uid": "ai-api::qwen3-coder:free",
+      "key": "qwen3-coder-480b",
+      "model_id": "qwen3-coder:free",
+      "model_name": "Qwen 3 Coder 480B",
+      "provider_slug": "ai-api",
+      "context_window": 256000,
+      "max_output_tokens": 66536,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "vercel_ai_gateway/alibaba/qwen3-coder"
+    },
+    {
+      "worker_uid": "ai-api::qwen3-coder-next:free",
+      "key": "qwen3-coder-next",
+      "model_id": "qwen3-coder-next:free",
+      "model_name": "Qwen3 Coder Next",
+      "provider_slug": "ai-api",
+      "context_window": 256000,
+      "max_output_tokens": 256000,
+      "capabilities": {
+        "vision": false,
+        "function_calling": false,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "together_ai/Qwen/Qwen3-Coder-Next-FP8"
+    },
+    {
+      "worker_uid": "ai-api::nvidia-nemotron-3-super-120b:free",
+      "key": "nvidia-nemotron-3-super-120b",
+      "model_id": "nvidia-nemotron-3-super-120b:free",
+      "model_name": "NVIDIA Nemotron 3 Super 120B",
+      "provider_slug": "ai-api",
+      "context_window": 256000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
       "worker_uid": "clod::clod/gemma-4-31b-it",
       "key": "gemma-4-31b",
       "model_id": "clod/gemma-4-31b-it",
@@ -2973,6 +3153,60 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "nvidia_nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    },
+    {
+      "worker_uid": "ai-api::glm-4.7-flash:free",
+      "key": "glm-4.7-flash",
+      "model_id": "glm-4.7-flash:free",
+      "model_name": "GLM 4.7 Flash",
+      "provider_slug": "ai-api",
+      "context_window": 198000,
+      "max_output_tokens": 131072,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "cloudflare/@cf/zai-org/glm-4.7-flash"
+    },
+    {
+      "worker_uid": "ai-api::minimax-m2.5:free",
+      "key": "minimax-m2.5",
+      "model_id": "minimax-m2.5:free",
+      "model_name": "MiniMax M2.5",
+      "provider_slug": "ai-api",
+      "context_window": 198000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "minimax/MiniMax-M2.5"
     },
     {
       "worker_uid": "edgeone-makers::@makers/minimax-m2.7",
@@ -3029,6 +3263,33 @@
       "litellm_matched_key": "tencent/hy3"
     },
     {
+      "worker_uid": "ai-api::deepseek-v3.2:free",
+      "key": "deepseek-v3.2",
+      "model_id": "deepseek-v3.2:free",
+      "model_name": "DeepSeek V3.2",
+      "provider_slug": "ai-api",
+      "context_window": 160000,
+      "max_output_tokens": 160000,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "deepseek/deepseek-v3.2"
+    },
+    {
       "worker_uid": "nexroute::granite-4.0-h-micro",
       "key": "granite-4.0-h-micro",
       "model_id": "granite-4.0-h-micro",
@@ -3081,6 +3342,114 @@
       ],
       "match_tier": "T2_FUZZY",
       "litellm_matched_key": "nvidia_nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    },
+    {
+      "worker_uid": "ai-api::deepseek-v3.1:free",
+      "key": "deepseek-v3.1",
+      "model_id": "deepseek-v3.1:free",
+      "model_name": "DeepSeek V3.1",
+      "provider_slug": "ai-api",
+      "context_window": 128000,
+      "max_output_tokens": 128000,
+      "capabilities": {
+        "vision": false,
+        "function_calling": false,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T2_FUZZY",
+      "litellm_matched_key": "together_ai/deepseek-ai/DeepSeek-V3.1"
+    },
+    {
+      "worker_uid": "ai-api::openai-gpt-oss-120b:free",
+      "key": "gpt-oss-120b",
+      "model_id": "openai-gpt-oss-120b:free",
+      "model_name": "gpt-oss-120b",
+      "provider_slug": "ai-api",
+      "context_window": 128000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": true,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
+    },
+    {
+      "worker_uid": "ai-api::gpt-4o-mini:free",
+      "key": "gpt-4o-mini",
+      "model_id": "gpt-4o-mini:free",
+      "model_name": "GPT-4o-mini",
+      "provider_slug": "ai-api",
+      "context_window": 128000,
+      "max_output_tokens": 16384,
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "reasoning": false,
+        "structured_output": true
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T1_EXACT",
+      "litellm_matched_key": "gpt-4o-mini"
+    },
+    {
+      "worker_uid": "ai-api::qwen3-235b-a22b-2507:free",
+      "key": "qwen3-235b-2507",
+      "model_id": "qwen3-235b-a22b-2507:free",
+      "model_name": "Qwen3 235B A22B Instruct 2507",
+      "provider_slug": "ai-api",
+      "context_window": 128000,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "parallel_function_calling": false,
+        "reasoning": false,
+        "structured_output": false
+      },
+      "supported_openai_params": [
+        "messages",
+        "model",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stream",
+        "stop"
+      ],
+      "match_tier": "T3_FALLBACK",
+      "litellm_matched_key": null
     },
     {
       "worker_uid": "clod::clod/trinity-mini",
